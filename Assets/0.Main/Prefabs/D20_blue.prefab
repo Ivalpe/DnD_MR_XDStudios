@@ -634,11 +634,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9e45fb6913d3ebc49841ddf84bb17c66, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.4823783
+      value: 6.45
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9e45fb6913d3ebc49841ddf84bb17c66, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4.2364
+      value: 4.24
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9e45fb6913d3ebc49841ddf84bb17c66, type: 3}
       propertyPath: m_LocalRotation.w
@@ -735,10 +735,105 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9e45fb6913d3ebc49841ddf84bb17c66, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2695158971555111191}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9e45fb6913d3ebc49841ddf84bb17c66, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4817764012374343891}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9e45fb6913d3ebc49841ddf84bb17c66, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6063075625152414134}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9e45fb6913d3ebc49841ddf84bb17c66, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8134446003848290333}
   m_SourcePrefab: {fileID: 100100000, guid: 9e45fb6913d3ebc49841ddf84bb17c66, type: 3}
 --- !u!4 &2403521016246423645 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9e45fb6913d3ebc49841ddf84bb17c66, type: 3}
   m_PrefabInstance: {fileID: 2797224497746327478}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &3031156803803908839 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9e45fb6913d3ebc49841ddf84bb17c66, type: 3}
+  m_PrefabInstance: {fileID: 2797224497746327478}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &4817764012374343891
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3031156803803908839}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 297829327452979150, guid: 9e45fb6913d3ebc49841ddf84bb17c66, type: 3}
+--- !u!114 &6063075625152414134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3031156803803908839}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed98d0ea0f0fbdb46ae842c414ed8317, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dice
+  diceFace1: {fileID: 7188031720822514612}
+  diceFace2: {fileID: 5713838003460716701}
+  diceFace3: {fileID: 869279524846099357}
+  diceFace4: {fileID: 9081091428628758793}
+  diceFace5: {fileID: 5634693883198702536}
+  diceFace6: {fileID: 4854406921268805964}
+  diceFace7: {fileID: 2276792103389432847}
+  diceFace8: {fileID: 583350934109329470}
+  diceFace9: {fileID: 6574658080864561374}
+  diceFace10: {fileID: 5945127892569538838}
+  diceFace11: {fileID: 4690303209182421584}
+  diceFace12: {fileID: 6562637711551705096}
+  diceFace13: {fileID: 6224005896988237530}
+  diceFace14: {fileID: 2479807227586598867}
+  diceFace15: {fileID: 23842237631020191}
+  diceFace16: {fileID: 3652810575036375023}
+  diceFace17: {fileID: 5517368563385646604}
+  diceFace18: {fileID: 3093577146875526074}
+  diceFace19: {fileID: 8173770420924588772}
+  diceFace20: {fileID: 35035569409220655}
+--- !u!54 &8134446003848290333
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3031156803803908839}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0

@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 154990864}
   - component: {fileID: 154990863}
   - component: {fileID: 154990862}
+  - component: {fileID: 154990866}
   m_Layer: 0
   m_Name: Suelo
   m_TagString: Untagged
@@ -155,7 +156,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
@@ -232,6 +233,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &154990866
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 154990861}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10, y: 2.220446e-16, z: 10}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1187967628 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2335791379249085680, guid: 37fd2fbf1487ca44d90ba02c7044472b, type: 3}
@@ -467,27 +489,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2403521016246423645, guid: aef11bff3f369e04ca07133f9c90cbf2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.4823783
+      value: 6.45
       objectReference: {fileID: 0}
     - target: {fileID: 2403521016246423645, guid: aef11bff3f369e04ca07133f9c90cbf2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4.2364
+      value: 4.24
       objectReference: {fileID: 0}
     - target: {fileID: 2403521016246423645, guid: aef11bff3f369e04ca07133f9c90cbf2, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.7268042
       objectReference: {fileID: 0}
     - target: {fileID: 2403521016246423645, guid: aef11bff3f369e04ca07133f9c90cbf2, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.00000008146034
+      value: 0.000000059205718
       objectReference: {fileID: 0}
     - target: {fileID: 2403521016246423645, guid: aef11bff3f369e04ca07133f9c90cbf2, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0.00000005595061
       objectReference: {fileID: 0}
     - target: {fileID: 2403521016246423645, guid: aef11bff3f369e04ca07133f9c90cbf2, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0.6868447
       objectReference: {fileID: 0}
     - target: {fileID: 2403521016246423645, guid: aef11bff3f369e04ca07133f9c90cbf2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -499,11 +521,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2403521016246423645, guid: aef11bff3f369e04ca07133f9c90cbf2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: 86.762
       objectReference: {fileID: 0}
     - target: {fileID: 3031156803803908839, guid: aef11bff3f369e04ca07133f9c90cbf2, type: 3}
       propertyPath: m_Name
       value: D20_blue
+      objectReference: {fileID: 0}
+    - target: {fileID: 4817764012374343891, guid: aef11bff3f369e04ca07133f9c90cbf2, type: 3}
+      propertyPath: m_Convex
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -561,6 +587,10 @@ PrefabInstance:
     - target: {fileID: 2335791379249085680, guid: 37fd2fbf1487ca44d90ba02c7044472b, type: 3}
       propertyPath: m_Name
       value: Dice
+      objectReference: {fileID: 0}
+    - target: {fileID: 2335791379249085680, guid: 37fd2fbf1487ca44d90ba02c7044472b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
