@@ -813,6 +813,10 @@ PrefabInstance:
       propertyPath: m_UseGravity
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 657184242118504724, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
+      propertyPath: near clip plane
+      value: 0.01
+      objectReference: {fileID: 0}
     - target: {fileID: 707463414564568815, guid: d6878e1999eb4b44a9f5a263af86c185, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -6516,30 +6520,6 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
---- !u!1 &2114315467 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3755168088980354532, guid: 52358c5889097b8499f19d5abb67b38c, type: 3}
-  m_PrefabInstance: {fileID: 3309785766539018011}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2114315471
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2114315467}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7951c64acb0fa62458bf30a60089fe2d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.UI.TrackedDeviceGraphicRaycaster
-  m_IgnoreReversedGraphics: 0
-  m_CheckFor2DOcclusion: 0
-  m_CheckFor3DOcclusion: 0
-  m_BlockingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RaycastTriggerInteraction: 1
 --- !u!1 &2116669419
 GameObject:
   m_ObjectHideFlags: 0
@@ -6731,6 +6711,10 @@ PrefabInstance:
       propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 806224386}
+    - target: {fileID: 4636092859124136664, guid: 52358c5889097b8499f19d5abb67b38c, type: 3}
+      propertyPath: m_IgnoreReversedGraphics
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5936809742861365041, guid: 52358c5889097b8499f19d5abb67b38c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.265
@@ -6779,13 +6763,13 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 173330547}
+    - target: {fileID: 6956290258858130700, guid: 52358c5889097b8499f19d5abb67b38c, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 8.51
+      objectReference: {fileID: 0}
     - target: {fileID: 7935397897134254741, guid: 52358c5889097b8499f19d5abb67b38c, type: 3}
       propertyPath: m_Name
       value: barbarian
-      objectReference: {fileID: 0}
-    - target: {fileID: 8251354518258920902, guid: 52358c5889097b8499f19d5abb67b38c, type: 3}
-      propertyPath: m_Enabled
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9194401554062773215, guid: 52358c5889097b8499f19d5abb67b38c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -6794,10 +6778,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3755168088980354532, guid: 52358c5889097b8499f19d5abb67b38c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2114315471}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 52358c5889097b8499f19d5abb67b38c, type: 3}
 --- !u!33 &3469287838078831434
 MeshFilter:
