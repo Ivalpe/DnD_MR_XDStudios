@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Assertions.Must;
+using UnityEngine.UIElements;
 
 public class CreateSockets : MonoBehaviour
 {
@@ -7,11 +8,17 @@ public class CreateSockets : MonoBehaviour
     public int horBoxes;
     public int vertBoxes;
 
+    //MOMENTARY FIX NOT PERMANENT
+    public bool boardDone = false;
+
     //board gameobject
     public GameObject board;
 
     public GameObject socketPrefab;
     private Vector3 socketPrefabScale;
+
+    private float scaleX;
+    private float scaleZ;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -40,20 +47,28 @@ public class CreateSockets : MonoBehaviour
         float startingPosX = startingPos.x;
         float startingPosZ = startingPos.z;
 
-        int x = 0;
+        scaleX = (horLength / horBoxes) / 2;
+        scaleZ = (vertLength / vertBoxes) / 2;
 
         for (int i = 0; i < horBoxes; i++)
         {
             for (int j = 0; j < vertBoxes; j++)
             {
                 GameObject go = Instantiate(socketPrefab, startingPos, Quaternion.identity);
-                go.transform.localScale = new Vector3((horLength / horBoxes) / 2, socketPrefabScale.y, (vertLength / vertBoxes) / 2);
+                go.transform.localScale = new Vector3(scaleX, socketPrefabScale.y, scaleZ);
                 
                 startingPos.z -= vertBoxLength;
             }
             startingPos.x -= horBoxLength;
             startingPos.z = startingPosZ;
         }
+
+        boardDone = true;
+    }
+
+    public float PlayerScale()
+    {
+        return scaleX >= scaleZ ? scaleZ : scaleX;
     }
 
     //private void Update()
