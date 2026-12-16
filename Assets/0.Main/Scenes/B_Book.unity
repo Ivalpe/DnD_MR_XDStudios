@@ -214,7 +214,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 4faaea3651ce7bf4b81c833918e7a5f1, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -717,11 +717,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e1bff5fe62468b4db0c80b72fd27076, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::book
+  bookFolderName: Players Handbook (2024)
   pageSpeed: 0.5
   pages:
   - {fileID: 1063655392}
   - {fileID: 3378671}
   - {fileID: 512818539}
+  blankInsideCoverSprite: {fileID: 0}
   backButton: {fileID: 264111523}
   forwardButton: {fileID: 2035477466}
 --- !u!1 &1202371261
@@ -829,7 +831,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 4faaea3651ce7bf4b81c833918e7a5f1, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -1091,7 +1093,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 4faaea3651ce7bf4b81c833918e7a5f1, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
