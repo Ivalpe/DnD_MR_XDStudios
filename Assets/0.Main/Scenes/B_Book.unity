@@ -718,7 +718,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::book
   bookFolderName: Players Handbook (2024)
-  pageSpeed: 0.5
+  pageSpeed: 0.8
   pages:
   - {fileID: 1063655392}
   - {fileID: 3378671}
