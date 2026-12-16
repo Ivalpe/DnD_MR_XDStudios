@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using Unity.XR.CoreUtils;
 using System.Linq;
-using ITISKIRUHERE;
+
 
 
 public class UIController : MonoBehaviour
@@ -67,6 +67,8 @@ public class UIController : MonoBehaviour
         RectTransform scrollviewRect = scrollviewContent.GetComponentInChildren<RectTransform>(true);
         scrollviewRect.sizeDelta = new Vector2(0, scrollViewHeight);
 
+        enemyConfigPanel.SetActive(false);
+
         //SetPlayerOutlineWidth(0);
     }
 
@@ -78,23 +80,6 @@ public class UIController : MonoBehaviour
             SetPlayerOutlineSize(0);
             prevPlayerCount = activePlayers.Count;
         }
-
-
-        //if (Pointer.current.IsPressed())
-        //{
-        //    Vector2 mousePos = Pointer.current.position.value;
-        //    Ray ray = Camera.main.ScreenPointToRay(mousePos);
-
-        //    if(Physics.Raycast(ray.origin, ray.direction, out RaycastHit hit))
-        //    {
-        //        if (hit.collider.gameObject.TryGetComponent<PlayerFigure>(out PlayerFigure fig))
-        //        {
-        //            SetPlayerLifeEditorVisibility(false);
-        //            fig.GetComponentInChildren<Canvas>(true).gameObject.SetActive(true);
-                    
-        //        }
-        //    }
-        //}
     }
 
     void SetPlayerOutlineSize(float size)

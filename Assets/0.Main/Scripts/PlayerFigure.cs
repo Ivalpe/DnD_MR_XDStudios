@@ -20,7 +20,7 @@ public class PlayerFigure : MonoBehaviour
     [SerializeField] Material deadMaterial;
     void Start()
     {
-        lifeEditor = GetComponentInChildren<Canvas>();
+        lifeEditor = GetComponentInChildren<Canvas>(true);
         lifeEditor.gameObject.SetActive(false);
         rend = GetComponent<Renderer>();
         if (rend)
@@ -34,7 +34,7 @@ public class PlayerFigure : MonoBehaviour
     void Update()
     {
 
-        if(lifeEditor.isActiveAndEnabled) lifeEditor.gameObject.GetComponentInChildren<TMP_InputField>().text = hp.ToString();
+        if(lifeEditor.isActiveAndEnabled) lifeEditor.gameObject.GetComponentInChildren<TMP_InputField>(true).text = hp.ToString();
 
         if (dead)
         {
