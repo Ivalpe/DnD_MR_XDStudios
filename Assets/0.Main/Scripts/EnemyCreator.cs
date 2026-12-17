@@ -1,23 +1,29 @@
 using Meta.WitAi;
+using Oculus.Interaction;
 using Oculus.Platform;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class EnemyCreator : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public Sprite[] enemyIcons;
-    public GameObject[] enemyPrefabs;
-    Dictionary<Sprite, GameObject> enemies = new Dictionary<Sprite, GameObject>();
+    public Mesh[] enemyMeshes;
+    public GameObject enemyPrefab;
+    Dictionary<Sprite, Mesh> enemies = new Dictionary<Sprite, Mesh>();
+
+    TMP_InputField lifeField;
 
     public Transform figurineSpawn;
 
     public class Enemy {
         public string name;
-        public GameObject mesh;
-        public float life;
+        public Mesh mesh;
+        public int life = 0;
     }
 
     Enemy enemyToSpawn = new Enemy();
@@ -27,6 +33,8 @@ public class EnemyCreator : MonoBehaviour
         List<GameObject> selectableEnemies = new List<GameObject>();
 
         GameObject scrollviewContent = GetComponentInChildren<ScrollRect>(true).content.gameObject;
+
+        lifeField = GetComponentInChildren<TMP_InputField>();
 
         float scrollViewWidth = 0;
 
@@ -38,7 +46,7 @@ public class EnemyCreator : MonoBehaviour
             }
         }
 
-        if (enemyIcons.Length == enemyPrefabs.Length)
+        if (enemyIcons.Length == enemyMeshes.Length)
         {
             for (int i = 0; i < enemyIcons.Length; i++)
             {
@@ -56,7 +64,7 @@ public class EnemyCreator : MonoBehaviour
                 imgOutline.effectDistance = new Vector2(5.0f, 5.0f);
                 imgOutline.enabled = false;
 
-                enemies.Add(enemyIcons[i], enemyPrefabs[i]);
+                enemies.Add(enemyIcons[i], enemyMeshes[i]);
 
                 Button enemyButton = enemyImgObj.AddComponent<Button>();
                 enemyButton.onClick.AddListener(() => SelectEnemy(enemyImgObj));
@@ -76,7 +84,18 @@ public class EnemyCreator : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        lifeField.text = enemyToSpawn.life.ToString();
+    }
+
+    public void AddLife()
+    {
+        enemyToSpawn.life++;
         
+    }
+
+    public void SubtractLife()
+    {
+        enemyToSpawn.life--;
     }
 
     public void SelectEnemy(GameObject enemyImgObj)
@@ -88,15 +107,30 @@ public class EnemyCreator : MonoBehaviour
         enemyImgObj.GetComponent<Outline>().enabled = true;
 
         enemyToSpawn.name = enemyImgObj.name;
+        int.TryParse(lifeField.text, out enemyToSpawn.life);
+        
+
         enemies.TryGetValue(enemyImgObj.GetComponent<Image>().sprite, out enemyToSpawn.mesh); 
         
     }
 
     public void OnEnemySpawn()
     {
-        GameObject spawnedEnemy = Instantiate(enemyToSpawn.mesh, figurineSpawn);
-        spawnedEnemy.transform.localPosition = Vector3.zero;
-        spawnedEnemy.GetComponent<Rigidbody>().useGravity = false;
         
+        GameObject spawnedEnemy = Instantiate(enemyPrefab, figurineSpawn);
+        spawnedEnemy.GetComponent<MeshFilter>().mesh = enemyToSpawn.mesh;
+        spawnedEnemy.transform.localPosition = Vector3.zero;
+        BoxCollider enemyCol = spawnedEnemy.AddComponent<BoxCollider>();
+        XRGrabInteractable interactable = spawnedEnemy.GetComponent<XRGrabInteractable>();
+        XRInteractionManager manager = GameObject.FindAnyObjectByType<XRInteractionManager>(FindObjectsInactive.Include);
+        var ixr = (IXRInteractable)interactable; 
+        manager.UnregisterInteractable(ixr);
+        interactable.colliders.Add(enemyCol);
+        manager.RegisterInteractable(ixr);
+        spawnedEnemy.GetComponent<Rigidbody>().useGravity = false;
+        spawnedEnemy.GetComponent<EnemyFigure>().hp = enemyToSpawn.life;
+        spawnedEnemy.GetComponent<EnemyFigure>().name = enemyToSpawn.name;
+
+        GameObject.FindAnyObjectByType<UIController>().OnEnemyConfigExit();
     }
 }
