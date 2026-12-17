@@ -1,4 +1,5 @@
 using Meta.WitAi;
+using Oculus.Platform;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -9,7 +10,7 @@ public class EnemyCreator : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public Sprite[] enemyIcons;
     public GameObject[] enemyPrefabs;
-    Dictionary<Sprite, GameObject> enemies;
+    Dictionary<Sprite, GameObject> enemies = new Dictionary<Sprite, GameObject>();
 
     public Transform figurineSpawn;
 
@@ -37,27 +38,39 @@ public class EnemyCreator : MonoBehaviour
             }
         }
 
-        for (int i = 0; i < enemyIcons.Length; i++)
+        if (enemyIcons.Length == enemyPrefabs.Length)
         {
-            GameObject enemyImgObj = new GameObject(enemyIcons[i].name.ToLower());
-            enemyImgObj.transform.SetParent(transform);
+            for (int i = 0; i < enemyIcons.Length; i++)
+            {
+                GameObject enemyImgObj = new GameObject(enemyIcons[i].name.ToLower());
+                enemyImgObj.transform.SetParent(scrollviewContent.transform);
 
-            Image enemyImg = enemyImgObj.AddComponent<Image>();
-            enemyImg.sprite = enemyIcons[i];
-           
-            Outline imgOutline = enemyImgObj.AddComponent<Outline>();
-            imgOutline.effectColor = Color.orange;
-            imgOutline.effectDistance.Set(5, 5);
-            imgOutline.enabled = false;
+                Image enemyImg = enemyImgObj.AddComponent<Image>();
+                enemyImg.rectTransform.sizeDelta = new Vector2(150, 150);
+                enemyImg.GetComponent<RectTransform>().localPosition = Vector3.zero;
+                enemyImg.GetComponent<RectTransform>().localScale = Vector3.one;
+                enemyImg.sprite = enemyIcons[i];
 
-            enemies.Add(enemyIcons[i], enemyPrefabs[i]);
+                Outline imgOutline = enemyImgObj.AddComponent<Outline>();
+                imgOutline.effectColor = Color.orange;
+                imgOutline.effectDistance = new Vector2(5.0f, 5.0f);
+                imgOutline.enabled = false;
 
-            Button enemyButton = enemyImgObj.AddComponent<Button>();
-            enemyButton.onClick.AddListener(() => SelectEnemy(enemyImgObj));
+                enemies.Add(enemyIcons[i], enemyPrefabs[i]);
 
-            
-            
+                Button enemyButton = enemyImgObj.AddComponent<Button>();
+                enemyButton.onClick.AddListener(() => SelectEnemy(enemyImgObj));
+
+                //scrollViewWidth += enemyImg.rectTransform.sizeDelta.x + enemyImg.GetComponentInParent<HorizontalLayoutGroup>().spacing;
+
+                //if (enemyIcons[i] == enemyIcons[0]) scrollViewWidth += enemyImg.GetComponentInParent<HorizontalLayoutGroup>(true).padding.left;
+
+            }
+            //RectTransform scrollviewRect = scrollviewContent.GetComponent<RectTransform>();
+            //scrollviewRect.sizeDelta = new Vector2(scrollViewWidth, 0);
+
         }
+        
     }
 
     // Update is called once per frame
@@ -82,6 +95,8 @@ public class EnemyCreator : MonoBehaviour
     public void OnEnemySpawn()
     {
         GameObject spawnedEnemy = Instantiate(enemyToSpawn.mesh, figurineSpawn);
+        spawnedEnemy.transform.localPosition = Vector3.zero;
+        spawnedEnemy.GetComponent<Rigidbody>().useGravity = false;
         
     }
 }

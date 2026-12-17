@@ -38,15 +38,28 @@ public class PlayerFigure : MonoBehaviour
 
         if (dead)
         {
-            rend.AddMaterial(deadMaterial);
+            if(!ContainsMaterial(rend.materials, deadMaterial))
+              rend.AddMaterial(deadMaterial);
         }
         else
         {
-            if (rend.materials.Contains(deadMaterial))
-                rend.SetMaterials(playerFigureMats);
+            if (ContainsMaterial(rend.materials, deadMaterial))
+              rend.SetMaterials(playerFigureMats);
         }
 
-        dead = hp == 0 ? true : false;
+        dead = hp <= 0 ? true : false;
 
+    }
+
+
+    bool ContainsMaterial(Material[] matArr, Material targetMat)
+    {
+
+        foreach(var mat in matArr)
+        {
+            if (mat.name.Contains(targetMat.name)) // materials get added as instances so they are never equal
+                return true;
+        }
+        return false;
     }
 }

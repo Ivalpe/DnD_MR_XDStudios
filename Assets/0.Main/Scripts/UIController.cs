@@ -12,14 +12,15 @@ public class UIController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     [SerializeField] Sprite[] mapList;
     [SerializeField] GameObject[] playerPrefabs, creaturePrefabs;
-    [SerializeField] GameObject enemyConfigPanel, mapSelectionPanel, boardObj;
-
+    [SerializeField] GameObject dMPanel, enemyConfigPanel, mapSelectionPanel, boardObj;
+    [SerializeField] GameObject alterLifeBt, doneBt;
     [SerializeField] Material customOutlineMat;
 
    // GameObject lastSelectedCanvas = null;
 
     List<PlayerFigure> activePlayers = new List<PlayerFigure>();
     int prevPlayerCount = 0;
+    public bool alteringLife = false;
 
     void Start()
     {
@@ -68,6 +69,9 @@ public class UIController : MonoBehaviour
         scrollviewRect.sizeDelta = new Vector2(0, scrollViewHeight);
 
         enemyConfigPanel.SetActive(false);
+        mapSelectionPanel.SetActive(false);
+        alterLifeBt.SetActive(true);
+        doneBt.SetActive(false);
 
         //SetPlayerOutlineWidth(0);
     }
@@ -115,17 +119,21 @@ public class UIController : MonoBehaviour
     public void OnEnemyConfig()
     {
         enemyConfigPanel.SetActive(true);
-        
+        SetButtonInteractivity(dMPanel.gameObject.GetComponentsInChildren<Button>(false), false);
+
     }
 
     public void OnEnemyConfigExit()
     {
         enemyConfigPanel.SetActive(false);
+        SetButtonInteractivity(dMPanel.gameObject.GetComponentsInChildren<Button>(true), true);
     }
 
     public void OnSelectMap()
     {
         enemyConfigPanel.SetActive(false);
+        SetButtonInteractivity(dMPanel.gameObject.GetComponentsInChildren<Button>(false), false);
+
         SetPlayerOutlineSize(0);
         mapSelectionPanel.SetActive(true);
         
@@ -134,27 +142,54 @@ public class UIController : MonoBehaviour
     {
 
         mapSelectionPanel.SetActive(false);
+        SetButtonInteractivity(dMPanel.gameObject.GetComponentsInChildren<Button>(true), true);
         
 
     }
     public void OnLifeAlter()
     {
         //SetPlayerLifeEditorVisibility(true);
+        alteringLife = true;
         enemyConfigPanel.SetActive(false);
         mapSelectionPanel.SetActive(false);
+        alterLifeBt.SetActive(false);
+        
+
+        SetButtonInteractivity(dMPanel.GetComponentsInChildren<Button>(false), false);
+        doneBt.SetActive(true);
+
+
+
         SetPlayerOutlineSize(1.2f);
            
     }
 
     public void OnLifeAlterExit()
     {
+        alteringLife = false;
+        doneBt.SetActive(false);
+        alterLifeBt.SetActive(true);
+        SetButtonInteractivity(dMPanel.GetComponentsInChildren<Button>(true), true);
+        
+        
+        
 
         SetPlayerLifeEditorVisibility(false);
         SetPlayerOutlineSize(0);
     }
 
+    void SetButtonInteractivity(Button[] btArr, bool interactable)
+    {
+        foreach(Button bt in btArr)
+        {
+            bt.interactable = interactable;
+        }
+    }
+
     public void OnFigureSelected(GameObject figure)
     {
+        if (!alteringLife) return;
+
         SetPlayerLifeEditorVisibility(false);
         foreach(var player in activePlayers)
         {
@@ -173,11 +208,14 @@ public class UIController : MonoBehaviour
     public void OnAddLife(GameObject figure)
     {
         figure.GetComponent<PlayerFigure>().hp++;
+        
     }
 
     public void OnSubtractLife(GameObject figure)
     {
-        figure.GetComponent<PlayerFigure>().hp--;
+        
+        if(figure.GetComponent<PlayerFigure>().hp > 0) figure.GetComponent<PlayerFigure>().hp--;
+        
     }
 
 }
