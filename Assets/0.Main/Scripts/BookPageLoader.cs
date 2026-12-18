@@ -156,18 +156,29 @@ public class BookPageLoader : MonoBehaviour
 
             if (generation != loadGeneration)
             {
-                if (req.result == UnityWebRequest.Result.Success)
-                {
-                    Texture2D staleTex = DownloadHandlerTexture.GetContent(req);
-                    if (staleTex != null) Destroy(staleTex);
-                }
+                loadingIndices.Remove(index);
+                //if (req.result == UnityWebRequest.Result.Success)
+                //{
+                //    Texture2D staleTex = DownloadHandlerTexture.GetContent(req);
+                //    if (staleTex != null) Destroy(staleTex);
+                //}
                 yield break;
             }
 
             if (req.result == UnityWebRequest.Result.Success)
             {
-                Texture2D tex = DownloadHandlerTexture.GetContent(req);
+                byte[] imageBytes = req.downloadHandler.data;
+
+                Texture2D tex = new Texture2D(2, 2, TextureFormat.RGBA32, true);
+                //Texture2D tex = DownloadHandlerTexture.GetContent(req);
+                tex.LoadImage(imageBytes, false);
+
                 tex.wrapMode = TextureWrapMode.Clamp;
+
+                tex.filterMode = FilterMode.Trilinear;
+                tex.anisoLevel = 16;
+
+                tex.Apply(true, true);
 
                 Sprite sprite = Sprite.Create(
                     tex,
