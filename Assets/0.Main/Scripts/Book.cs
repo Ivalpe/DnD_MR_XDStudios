@@ -1,128 +1,275 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Text.RegularExpressions;
+using TMPro;
 using UnityEngine;
-using UnityEngine.Networking;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class book : MonoBehaviour
+[RequireComponent(typeof(BookPageLoader))]
+public class BookController : MonoBehaviour
 {
-    [Header("Folder inside Assets/StreamingAssets")]
-    [SerializeField] string bookFolderName = "Players Handbook (2024)";
+    private const int BlankPageSentinel = -2;
 
-    [Header("3 Recycled Page Sheets")]
-    [SerializeField] float pageSpeed = 0.5f;
-    [SerializeField] List<Transform> pages; // Page1, Page2, Page3
-    [SerializeField] Sprite blankInsideCoverSprite; // Optional; auto-generated if left empty
+    [Header("Dependencies")]
+    [SerializeField] private BookPageLoader pageLoader;
+    [SerializeField] private List<Transform> pages; // Page1, Page2, Page3
 
-    [Header("Navigation Buttons")]
-    [SerializeField] GameObject backButton;
-    [SerializeField] GameObject forwardButton;
+    [Header("UI Controls (Optional except pages)")]
+    [SerializeField] private GameObject backButton;
+    [SerializeField] private GameObject forwardButton;
+    [SerializeField] private Slider pageSlider;
+    [SerializeField] private TMP_Text pageCounterText;
+
+    [Header("Optional Sprites (Auto-generated if empty)")]
+    [SerializeField] private Sprite blankInsideCoverSprite;
+    [SerializeField] private Sprite fastRifflePaperSprite;
+
+    [Header("Flip Direction & Arc")]
+    [Tooltip("True = rotates through +90° into -Z (standard Unity World Space Canvas facing you). Uncheck if your canvas is turned 180°.")]
+    [SerializeField] private bool flipPositiveY = true;
+    [SerializeField] private float turnLiftDistance = 2f;
+
+    [Header("Speed & Fast Riffle Slider")]
+    [SerializeField] private float normalFlipsPerSecond = 1.4f;
+    [SerializeField] private float maxRiffleFlipsPerSecond = 10f;
+    [Tooltip("If jumping farther than this many spreads, step multiple spreads per visual flip so thick books stay snappy.")]
+    [SerializeField] private int riffleSkipThreshold = 10;
+
+    [Header("Modular Events")]
+    public UnityEvent onPageFlipStarted;
+    public UnityEvent<int, int> onSpreadChanged; // (currentSpread, maxSpread)
 
     private Image[] pageImages;
-    private List<string> pageUris = new List<string>();
-    private Dictionary<int, Sprite> pageCache = new Dictionary<int, Sprite>();
-    private HashSet<int> loadingIndices = new HashSet<int>();
+    private Coroutine flipQueueCoroutine;
 
-    private int leftPageIndex = -1; // -1 = closed on front cover
+    private int currentSpread = 0;
+    private int targetSpread = 0;
     private int activeLeftSheet = -1;
     private int activeRightSheet = -1;
-    private bool rotate = false;
+    private int activeLeftDoc = -1;
+    private int activeRightDoc = -1;
 
-    // Odd total page counts need one extra step so the Back Cover lands on the left when closed
-    private int ClosedBackLeftIndex => (pageUris.Count % 2 == 0) ? pageUris.Count - 1 : pageUris.Count;
+    private int MaxSpread
+    {
+        get
+        {
+            if (pageLoader == null || pageLoader.PageCount <= 1) return 0;
+            return (pageLoader.PageCount + 1) / 2;
+        }
+    }
 
     private void Awake()
     {
+        if (pageLoader == null)
+        {
+            pageLoader = GetComponent<BookPageLoader>();
+        }
+
         pageImages = new Image[pages.Count];
         for (int i = 0; i < pages.Count; i++)
         {
             pageImages[i] = pages[i].GetComponentInChildren<Image>(true);
         }
 
-        // Create a fallback off-white sprite if none was assigned for odd-page inside back covers
         if (blankInsideCoverSprite == null)
         {
-            Texture2D tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-            Color paperColor = new Color(0.96f, 0.94f, 0.89f, 1f);
-            tex.SetPixels(new[] { paperColor, paperColor, paperColor, paperColor });
-            tex.Apply();
-            blankInsideCoverSprite = Sprite.Create(tex, new Rect(0, 0, 2, 2), new Vector2(0.5f, 0.5f));
+            blankInsideCoverSprite = CreateSolidSprite(new Color(0.96f, 0.94f, 0.89f, 1f));
+        }
+
+        if (fastRifflePaperSprite == null)
+        {
+            fastRifflePaperSprite = CreateSolidSprite(new Color(0.91f, 0.88f, 0.82f, 1f));
+        }
+
+        if (pageSlider != null)
+        {
+            pageSlider.wholeNumbers = true;
+            pageSlider.onValueChanged.AddListener(OnSliderValueChanged);
         }
     }
 
-    private IEnumerator Start()
+    public void OpenBook(string fullFolderPath)
     {
-        yield return StartCoroutine(BuildFileList());
-        yield return StartCoroutine(InitialStateRoutine());
+        StopActiveFlips();
+
+        if (!pageLoader.LoadFolder(fullFolderPath)) return;
+
+        StartCoroutine(InitializeBookRoutine());
     }
 
-    public void InitialState()
+    public void CloseBook()
     {
-        StopAllCoroutines();
-        loadingIndices.Clear();
-        StartCoroutine(InitialStateRoutine());
-    }
-
-    private IEnumerator InitialStateRoutine()
-    {
-        if (pageUris.Count == 0 || pages.Count < 3) yield break;
-
-        leftPageIndex = -1;
-        activeLeftSheet = -1;
-        activeRightSheet = 0;
-        rotate = false;
+        StopActiveFlips();
 
         for (int i = 0; i < pages.Count; i++)
         {
             pages[i].gameObject.SetActive(false);
+            pages[i].localPosition = Vector3.zero;
         }
 
-        // Load Front Cover (index 0) and display it closed on the right side
-        yield return StartCoroutine(LoadPageIfNeeded(0));
-        UpdateCacheWindow();
+        activeLeftSheet = -1;
+        activeRightSheet = -1;
+        activeLeftDoc = -1;
+        activeRightDoc = -1;
+        currentSpread = 0;
+        targetSpread = 0;
 
-        SetupSheet(activeRightSheet, 0f, GetCachedSprite(0), false);
-        UpdateButtons();
+        pageLoader.UnloadAll();
     }
 
     public void RotateForward()
     {
-        if (rotate || pageUris.Count <= 1 || leftPageIndex >= ClosedBackLeftIndex) return;
-        StartCoroutine(PrepareAndRotateForward());
+        if (!pageLoader.IsLoaded) return;
+        targetSpread = Mathf.Clamp(targetSpread + 1, 0, MaxSpread);
+        SyncSliderWithoutNotify();
+        StartFlipQueueIfNeeded();
     }
 
-    private IEnumerator PrepareAndRotateForward()
+    public void RotateBack()
     {
-        rotate = true;
+        if (!pageLoader.IsLoaded) return;
+        targetSpread = Mathf.Clamp(targetSpread - 1, 0, MaxSpread);
+        SyncSliderWithoutNotify();
+        StartFlipQueueIfNeeded();
+    }
 
-        int nextLeftIndex = leftPageIndex + 2;
-        bool closingOntoBackCover = (nextLeftIndex == ClosedBackLeftIndex);
-        int landingLeftDocIndex = closingOntoBackCover ? (pageUris.Count - 1) : nextLeftIndex;
-        int nextRightDocIndex = nextLeftIndex + 1;
+    public void JumpToSpread(int spread)
+    {
+        if (!pageLoader.IsLoaded) return;
+        targetSpread = Mathf.Clamp(spread, 0, MaxSpread);
+        SyncSliderWithoutNotify();
+        StartFlipQueueIfNeeded();
+    }
 
-        // Preload textures needed for this turn
-        yield return StartCoroutine(LoadPageIfNeeded(landingLeftDocIndex));
-        if (!closingOntoBackCover && nextRightDocIndex < pageUris.Count - 1)
+    private void OnSliderValueChanged(float value)
+    {
+        if (!pageLoader.IsLoaded) return;
+        targetSpread = Mathf.Clamp(Mathf.RoundToInt(value), 0, MaxSpread);
+
+        // Start preloading the destination spread immediately while the user scrubs
+        int destLeft = GetLeftDocIndex(targetSpread);
+        int destRight = GetRightDocIndex(targetSpread);
+        pageLoader.Prefetch(destLeft, destRight);
+
+        StartFlipQueueIfNeeded();
+    }
+
+    private IEnumerator InitializeBookRoutine()
+    {
+        currentSpread = 0;
+        targetSpread = 0;
+        activeLeftSheet = -1;
+        activeRightSheet = 0;
+        activeLeftDoc = -1;
+        activeRightDoc = 0;
+
+        for (int i = 0; i < pages.Count; i++)
         {
-            yield return StartCoroutine(LoadPageIfNeeded(nextRightDocIndex));
+            pages[i].gameObject.SetActive(false);
+            pages[i].localPosition = Vector3.zero;
         }
 
+        if (pageSlider != null)
+        {
+            pageSlider.minValue = 0;
+            pageSlider.maxValue = MaxSpread;
+            pageSlider.SetValueWithoutNotify(0);
+            pageSlider.interactable = MaxSpread > 0;
+        }
+
+        yield return StartCoroutine(pageLoader.EnsureLoaded(0));
+        SetupSheet(activeRightSheet, 0f, ResolveSprite(0, false), false);
+
+        // Preload first inner spread right away
+        pageLoader.UpdateCacheWindow(0, activeLeftDoc, activeRightDoc);
+        UpdateUI();
+    }
+
+    private void StartFlipQueueIfNeeded()
+    {
+        if (flipQueueCoroutine == null && currentSpread != targetSpread)
+        {
+            flipQueueCoroutine = StartCoroutine(ProcessFlipQueue());
+        }
+    }
+
+    private void StopActiveFlips()
+    {
+        StopAllCoroutines();
+        flipQueueCoroutine = null;
+    }
+
+    private IEnumerator ProcessFlipQueue()
+    {
+        while (currentSpread != targetSpread)
+        {
+            int distance = Mathf.Abs(targetSpread - currentSpread);
+            bool forward = targetSpread > currentSpread;
+
+            // Keep short flips 1-by-1; skip intermediate spreads on huge jumps so thick books settle fast
+            int step = (distance > riffleSkipThreshold)
+                ? Mathf.Max(1, Mathf.CeilToInt(distance / 8f))
+                : 1;
+
+            int nextSpread = forward
+                ? Mathf.Min(currentSpread + step, targetSpread)
+                : Mathf.Max(currentSpread - step, targetSpread);
+
+            bool fastMode = distance > 2;
+
+            // Dynamic flip speed: slow and readable near target, rapid riffle when far away
+            float speedFactor = Mathf.Clamp01((distance - 1f) / 6f);
+            float flipsPerSecond = Mathf.Lerp(normalFlipsPerSecond, maxRiffleFlipsPerSecond, speedFactor);
+
+            int nextLeftDoc = GetLeftDocIndex(nextSpread);
+            int nextRightDoc = GetRightDocIndex(nextSpread);
+
+            // When flipping normally or landing on the last 2 spreads, wait for crisp PNG pages
+            if (!fastMode)
+            {
+                yield return StartCoroutine(pageLoader.EnsureLoaded(nextLeftDoc, nextRightDoc));
+            }
+
+            // Re-check in case user moved the slider back while loading
+            if (currentSpread == targetSpread) break;
+
+            onPageFlipStarted?.Invoke();
+
+            if (forward)
+            {
+                yield return StartCoroutine(FlipForwardStep(nextSpread, nextLeftDoc, nextRightDoc, flipsPerSecond, fastMode));
+            }
+            else
+            {
+                yield return StartCoroutine(FlipBackwardStep(nextSpread, nextLeftDoc, nextRightDoc, flipsPerSecond, fastMode));
+            }
+
+            UpdateUI();
+        }
+
+        // Guarantee both visible resting pages display crisp real PNGs once the riffle stops
+        yield return StartCoroutine(EnsureRestingPagesLoaded());
+
+        pageLoader.UpdateCacheWindow(GetCacheAnchorDoc(), activeLeftDoc, activeRightDoc);
+        flipQueueCoroutine = null;
+
+        // If user dragged the slider again during final decode, resume immediately
+        if (currentSpread != targetSpread)
+        {
+            StartFlipQueueIfNeeded();
+        }
+    }
+
+    private IEnumerator FlipForwardStep(int nextSpread, int nextLeftDoc, int nextRightDoc, float flipsPerSecond, bool fastMode)
+    {
         int turningSheet = activeRightSheet;
         int nextRightSheet = -1;
 
-        // Only place an underneath right sheet if the book stays open after this turn
-        if (!closingOntoBackCover)
+        if (nextRightDoc != -1)
         {
             nextRightSheet = GetFreeSheet(activeLeftSheet, turningSheet);
-            Sprite underneathRightSprite = (nextRightDocIndex < pageUris.Count - 1)
-                ? GetCachedSprite(nextRightDocIndex)
-                : blankInsideCoverSprite;
-
-            SetupSheet(nextRightSheet, 0f, underneathRightSprite, false);
+            Sprite underneathSprite = ResolveSprite(nextRightDoc, fastMode);
+            SetupSheet(nextRightSheet, 0f, underneathSprite, false);
             pages[nextRightSheet].SetAsFirstSibling();
         }
 
@@ -133,40 +280,31 @@ public class book : MonoBehaviour
 
         pages[turningSheet].SetAsLastSibling();
 
-        Sprite backSideSprite = GetCachedSprite(landingLeftDocIndex);
-        yield return StartCoroutine(RotateSheet(turningSheet, 180f, true, backSideSprite, nextRightSheet, nextLeftIndex));
+        float leftAngle = flipPositiveY ? 180f : -180f;
+        Sprite backSideSprite = ResolveSprite(nextLeftDoc, fastMode);
+
+        yield return StartCoroutine(AnimateSheet(turningSheet, 0f, leftAngle, true, backSideSprite, flipsPerSecond));
+
+        if (activeLeftSheet != -1) pages[activeLeftSheet].gameObject.SetActive(false);
+
+        activeLeftSheet = turningSheet;
+        activeRightSheet = nextRightSheet;
+        activeLeftDoc = nextLeftDoc;
+        activeRightDoc = nextRightDoc;
+        currentSpread = nextSpread;
     }
 
-    public void RotateBack()
+    private IEnumerator FlipBackwardStep(int nextSpread, int nextLeftDoc, int nextRightDoc, float flipsPerSecond, bool fastMode)
     {
-        if (rotate || leftPageIndex < 1) return;
-        StartCoroutine(PrepareAndRotateBack());
-    }
-
-    private IEnumerator PrepareAndRotateBack()
-    {
-        rotate = true;
-
-        int prevLeftIndex = leftPageIndex - 2;
-        int landingRightDocIndex = prevLeftIndex + 1;
-
-        if (landingRightDocIndex < pageUris.Count - 1)
-        {
-            yield return StartCoroutine(LoadPageIfNeeded(landingRightDocIndex));
-        }
-        if (prevLeftIndex >= 1)
-        {
-            yield return StartCoroutine(LoadPageIfNeeded(prevLeftIndex));
-        }
-
         int turningSheet = activeLeftSheet;
         int prevLeftSheet = -1;
+        float leftAngle = flipPositiveY ? 180f : -180f;
 
-        // Only place an underneath left sheet if we aren't closing back onto the Front Cover
-        if (prevLeftIndex >= 1)
+        if (nextLeftDoc != -1)
         {
             prevLeftSheet = GetFreeSheet(turningSheet, activeRightSheet);
-            SetupSheet(prevLeftSheet, 180f, GetCachedSprite(prevLeftIndex), true);
+            Sprite underneathSprite = ResolveSprite(nextLeftDoc, fastMode);
+            SetupSheet(prevLeftSheet, leftAngle, underneathSprite, true);
             pages[prevLeftSheet].SetAsFirstSibling();
         }
 
@@ -177,184 +315,118 @@ public class book : MonoBehaviour
 
         pages[turningSheet].SetAsLastSibling();
 
-        Sprite frontSideSprite = (landingRightDocIndex < pageUris.Count - 1)
-            ? GetCachedSprite(landingRightDocIndex)
-            : blankInsideCoverSprite;
+        Sprite frontSideSprite = ResolveSprite(nextRightDoc, fastMode);
 
-        yield return StartCoroutine(RotateSheet(turningSheet, 0f, false, frontSideSprite, prevLeftSheet, prevLeftIndex));
+        yield return StartCoroutine(AnimateSheet(turningSheet, leftAngle, 0f, false, frontSideSprite, flipsPerSecond));
+
+        if (activeRightSheet != -1) pages[activeRightSheet].gameObject.SetActive(false);
+
+        activeRightSheet = turningSheet;
+        activeLeftSheet = prevLeftSheet;
+        activeLeftDoc = nextLeftDoc;
+        activeRightDoc = nextRightDoc;
+        currentSpread = nextSpread;
     }
 
-    private IEnumerator RotateSheet(int turningSheet, float targetAngle, bool forward, Sprite otherSideSprite, int underneathSheet, int newLeftIndex)
+    private IEnumerator AnimateSheet(int sheetIndex, float startAngle, float targetAngle, bool landingOnLeft, Sprite otherSideSprite, float flipsPerSecond)
     {
         bool swappedHalfway = false;
-        Quaternion targetRotation = Quaternion.Euler(0f, targetAngle, 0f);
-        float degreesPerSecond = pageSpeed * 360f;
+        float duration = 1f / Mathf.Max(0.1f, flipsPerSecond);
+        float elapsed = 0f;
+        float liftZ = flipPositiveY ? -Mathf.Abs(turnLiftDistance) : Mathf.Abs(turnLiftDistance);
 
-        while (Quaternion.Angle(pages[turningSheet].localRotation, targetRotation) > 0.1f)
+        while (elapsed < duration)
         {
-            pages[turningSheet].localRotation = Quaternion.RotateTowards(
-                pages[turningSheet].localRotation,
-                targetRotation,
-                degreesPerSecond * Time.deltaTime
-            );
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
 
-            // Swap sprite and flip child image at the 90-degree midpoint so text isn't mirrored
-            if (!swappedHalfway && Quaternion.Angle(pages[turningSheet].localRotation, targetRotation) <= 90f)
+            // Slight ease on single flips; linear motion keeps fast riffles feeling fluid
+            float eased = (flipsPerSecond <= normalFlipsPerSecond * 1.5f)
+                ? Mathf.SmoothStep(0f, 1f, t)
+                : t;
+
+            float angle = Mathf.Lerp(startAngle, targetAngle, eased);
+            pages[sheetIndex].localRotation = Quaternion.Euler(0f, angle, 0f);
+
+            // Smooth sine arc lifts the turning page toward the camera at midpoint and settles to 0
+            float arc = Mathf.Sin(eased * Mathf.PI);
+            pages[sheetIndex].localPosition = new Vector3(0f, 0f, liftZ * arc);
+
+            if (!swappedHalfway && eased >= 0.5f)
             {
                 swappedHalfway = true;
-                if (otherSideSprite != null)
-                {
-                    pageImages[turningSheet].sprite = otherSideSprite;
-                }
-                SetImageMirroredForLeftSide(turningSheet, forward);
+                pageImages[sheetIndex].sprite = otherSideSprite;
+                SetImageMirroredForLeftSide(sheetIndex, landingOnLeft);
             }
 
             yield return null;
         }
 
-        pages[turningSheet].localRotation = targetRotation;
-
-        if (forward)
-        {
-            if (activeLeftSheet != -1) pages[activeLeftSheet].gameObject.SetActive(false);
-            activeLeftSheet = turningSheet;
-            activeRightSheet = underneathSheet;
-        }
-        else
-        {
-            if (activeRightSheet != -1) pages[activeRightSheet].gameObject.SetActive(false);
-            activeRightSheet = turningSheet;
-            activeLeftSheet = underneathSheet;
-        }
-
-        leftPageIndex = newLeftIndex;
-        rotate = false;
-        UpdateButtons();
-        UpdateCacheWindow();
+        pages[sheetIndex].localRotation = Quaternion.Euler(0f, targetAngle, 0f);
+        pages[sheetIndex].localPosition = Vector3.zero;
     }
 
-    // --- Streaming & RAM Cleanup ---
-
-    private IEnumerator BuildFileList()
+    private IEnumerator EnsureRestingPagesLoaded()
     {
-        pageUris.Clear();
-        string folderPath = Path.Combine(Application.streamingAssetsPath, bookFolderName);
+        int leftDoc = GetLeftDocIndex(currentSpread);
+        int rightDoc = GetRightDocIndex(currentSpread);
 
-        if (Directory.Exists(folderPath))
+        yield return StartCoroutine(pageLoader.EnsureLoaded(leftDoc, rightDoc));
+
+        if (activeLeftSheet != -1 && leftDoc >= 0)
         {
-            string[] files = Directory.GetFiles(folderPath, "*.png")
-                .OrderBy(f => NaturalSortKey(Path.GetFileNameWithoutExtension(f)))
-                .ToArray();
-
-            foreach (string file in files)
-            {
-                pageUris.Add(new Uri(file).AbsoluteUri);
-            }
+            Sprite s = pageLoader.GetCachedSprite(leftDoc);
+            if (s != null) pageImages[activeLeftSheet].sprite = s;
         }
-        else
+
+        if (activeRightSheet != -1 && rightDoc >= 0)
         {
-            // Fallback for Android / Meta Quest APK builds using manifest.txt
-            string manifestUri = folderPath + "/manifest.txt";
-            using (UnityWebRequest req = UnityWebRequest.Get(manifestUri))
-            {
-                yield return req.SendWebRequest();
-                if (req.result == UnityWebRequest.Result.Success)
-                {
-                    string[] lines = req.downloadHandler.text.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
-                    foreach (string fileName in lines)
-                    {
-                        pageUris.Add(folderPath + "/" + fileName.Trim());
-                    }
-                }
-                else
-                {
-                    Debug.LogError($"Book folder or manifest.txt not found at: {folderPath}");
-                }
-            }
+            Sprite s = pageLoader.GetCachedSprite(rightDoc);
+            if (s != null) pageImages[activeRightSheet].sprite = s;
         }
     }
 
-    private void UpdateCacheWindow()
+    // --- Spread Mapping ---
+
+    private int GetLeftDocIndex(int spread)
     {
-        int docCenter = Mathf.Clamp(leftPageIndex, 0, pageUris.Count - 1);
-        int minKeep = Mathf.Max(0, docCenter - 3);
-        int maxKeep = Mathf.Min(pageUris.Count - 1, docCenter + 4);
-
-        List<int> toRemove = new List<int>();
-        foreach (var kvp in pageCache)
-        {
-            if (kvp.Key < minKeep || kvp.Key > maxKeep)
-            {
-                if (kvp.Value != null)
-                {
-                    if (kvp.Value.texture != null) Destroy(kvp.Value.texture);
-                    Destroy(kvp.Value);
-                }
-                toRemove.Add(kvp.Key);
-            }
-        }
-        foreach (int key in toRemove) pageCache.Remove(key);
-
-        for (int i = minKeep; i <= maxKeep; i++)
-        {
-            if (!pageCache.ContainsKey(i) && !loadingIndices.Contains(i))
-            {
-                StartCoroutine(LoadPageIfNeeded(i));
-            }
-        }
+        if (spread <= 0 || !pageLoader.IsLoaded) return -1;
+        if (spread >= MaxSpread) return pageLoader.PageCount - 1; // Back Cover
+        return (2 * spread) - 1;
     }
 
-    private IEnumerator LoadPageIfNeeded(int index)
+    private int GetRightDocIndex(int spread)
     {
-        if (index < 0 || index >= pageUris.Count || pageCache.ContainsKey(index)) yield break;
-
-        while (loadingIndices.Contains(index))
-        {
-            yield return null;
-        }
-
-        if (pageCache.ContainsKey(index)) yield break;
-
-        loadingIndices.Add(index);
-
-        using (UnityWebRequest req = UnityWebRequestTexture.GetTexture(pageUris[index], true))
-        {
-            yield return req.SendWebRequest();
-
-            if (req.result == UnityWebRequest.Result.Success)
-            {
-                Texture2D tex = DownloadHandlerTexture.GetContent(req);
-                tex.wrapMode = TextureWrapMode.Clamp;
-                pageCache[index] = Sprite.Create(
-                    tex,
-                    new Rect(0, 0, tex.width, tex.height),
-                    new Vector2(0.5f, 0.5f)
-                );
-            }
-            else
-            {
-                Debug.LogWarning($"Failed to load page {index}: {req.error}");
-            }
-        }
-
-        loadingIndices.Remove(index);
+        if (!pageLoader.IsLoaded || spread >= MaxSpread) return -1;
+        if (spread <= 0) return 0; // Front Cover
+        int docIdx = 2 * spread;
+        return (docIdx < pageLoader.PageCount - 1) ? docIdx : BlankPageSentinel;
     }
 
-    private Sprite GetCachedSprite(int index)
+    private int GetCacheAnchorDoc()
     {
-        return pageCache.TryGetValue(index, out Sprite s) ? s : null;
+        if (activeLeftDoc >= 0) return activeLeftDoc;
+        if (activeRightDoc >= 0) return activeRightDoc;
+        return 0;
     }
 
-    private static string NaturalSortKey(string input)
+    private Sprite ResolveSprite(int docIndex, bool allowPlaceholder)
     {
-        return Regex.Replace(input, @"\d+", m => m.Value.PadLeft(8, '0'));
+        if (docIndex == BlankPageSentinel) return blankInsideCoverSprite;
+        if (docIndex < 0) return null;
+
+        Sprite cached = pageLoader.GetCachedSprite(docIndex);
+        if (cached != null) return cached;
+
+        return allowPlaceholder ? fastRifflePaperSprite : blankInsideCoverSprite;
     }
 
-    // --- Sheet Helpers ---
+    // --- UI & Sheet Helpers ---
 
     private void SetupSheet(int sheetIndex, float yAngle, Sprite sprite, bool onLeftSide)
     {
         pages[sheetIndex].gameObject.SetActive(true);
+        pages[sheetIndex].localPosition = Vector3.zero;
         pages[sheetIndex].localRotation = Quaternion.Euler(0f, yAngle, 0f);
         pageImages[sheetIndex].sprite = sprite;
         SetImageMirroredForLeftSide(sheetIndex, onLeftSide);
@@ -374,22 +446,60 @@ public class book : MonoBehaviour
         return 0;
     }
 
-    private void UpdateButtons()
+    private void SyncSliderWithoutNotify()
     {
-        backButton.SetActive(leftPageIndex >= 1);
-        forwardButton.SetActive(pageUris.Count > 1 && leftPageIndex < ClosedBackLeftIndex);
+        if (pageSlider != null)
+        {
+            pageSlider.SetValueWithoutNotify(targetSpread);
+        }
+    }
+
+    private void UpdateUI()
+    {
+        if (backButton != null) backButton.SetActive(currentSpread > 0);
+        if (forwardButton != null) forwardButton.SetActive(currentSpread < MaxSpread);
+
+        if (pageCounterText != null)
+        {
+            if (currentSpread == 0)
+            {
+                pageCounterText.text = "Front Cover";
+            }
+            else if (currentSpread >= MaxSpread)
+            {
+                pageCounterText.text = "Back Cover";
+            }
+            else
+            {
+                int leftDoc = GetLeftDocIndex(currentSpread);
+                int rightDoc = GetRightDocIndex(currentSpread);
+                if (rightDoc == BlankPageSentinel || rightDoc < 0)
+                {
+                    pageCounterText.text = $"{leftDoc + 1} / {pageLoader.PageCount}";
+                }
+                else
+                {
+                    pageCounterText.text = $"{leftDoc + 1}–{rightDoc + 1} / {pageLoader.PageCount}";
+                }
+            }
+        }
+
+        onSpreadChanged?.Invoke(currentSpread, MaxSpread);
+    }
+
+    private static Sprite CreateSolidSprite(Color color)
+    {
+        Texture2D tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+        tex.SetPixels(new[] { color, color, color, color });
+        tex.Apply();
+        return Sprite.Create(tex, new Rect(0f, 0f, 2f, 2f), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
     }
 
     private void OnDestroy()
     {
-        foreach (var kvp in pageCache)
+        if (pageSlider != null)
         {
-            if (kvp.Value != null)
-            {
-                if (kvp.Value.texture != null) Destroy(kvp.Value.texture);
-                Destroy(kvp.Value);
-            }
+            pageSlider.onValueChanged.RemoveListener(OnSliderValueChanged);
         }
-        pageCache.Clear();
     }
 }
