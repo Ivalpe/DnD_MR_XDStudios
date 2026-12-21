@@ -19,7 +19,7 @@ public class UIController : MonoBehaviour
 
    // GameObject lastSelectedCanvas = null;
 
-    List<PlayerFigure> activePlayers = new List<PlayerFigure>();
+    List<GameObject> activeFigures = new List<GameObject>();
     int prevPlayerCount = 0;
     [HideInInspector] public bool alteringLife = false;
 
@@ -75,17 +75,17 @@ public class UIController : MonoBehaviour
         alterLifeBt.SetActive(true);
         doneBt.SetActive(false);
 
-        //SetPlayerOutlineWidth(0);
+        SetPlayerOutlineSize(0);
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (activePlayers.Count == 0 || prevPlayerCount != activePlayers.Count)
-        {
-            SetPlayerOutlineSize(0);
-            prevPlayerCount = activePlayers.Count;
-        }
+        //if (activeFigures.Count == 0 || prevPlayerCount != activeFigures.Count)
+        //{
+        //    SetPlayerOutlineSize(0);
+        //    prevPlayerCount = activeFigures.Count;
+        //}
     }
 
     void SetPlayerOutlineSize(float size)
@@ -93,26 +93,29 @@ public class UIController : MonoBehaviour
         if (size > 1.2f) size = 1.2f;
         if (size < 0) size = 0;
 
-        
-        activePlayers = Object.FindObjectsByType<PlayerFigure>(FindObjectsSortMode.None).ToList();
-        foreach (var p in activePlayers)
-        {
-            List<Material> playerMats = new List<Material>();
-            p.GetComponent<Renderer>().GetMaterials(playerMats);
 
-            foreach(var mat in playerMats)
-            if (mat.shader == customOutlineMat.shader)
+        activeFigures = GameObject.FindGameObjectsWithTag("Figurine").ToList();
+        foreach (var p in activeFigures)
+        {
+            List<Material> figureMats = new List<Material>();
+            p.GetComponent<Renderer>().GetMaterials(figureMats);
+
+            foreach(var mat in figureMats)
             {
-                mat.SetFloat("_outline_scale", size);
+                if (mat.shader == customOutlineMat.shader)
+                {
+                    mat.SetFloat("_outline_scale", size);
+                }
             }
+            
         }
     }
 
     void SetPlayerLifeEditorVisibility(bool visible)
     {
-        activePlayers = Object.FindObjectsByType<PlayerFigure>(FindObjectsSortMode.None).ToList();
+        activeFigures = GameObject.FindGameObjectsWithTag("Figurine").ToList();
 
-        foreach (var player in activePlayers)
+        foreach (var player in activeFigures)
         {
             player.GetComponentInChildren<Canvas>(true).gameObject.SetActive(visible);
             
@@ -193,7 +196,7 @@ public class UIController : MonoBehaviour
         if (!alteringLife) return;
 
         SetPlayerLifeEditorVisibility(false);
-        foreach(var player in activePlayers)
+        foreach(var player in activeFigures)
         {
             if(figure == player.gameObject)
             {

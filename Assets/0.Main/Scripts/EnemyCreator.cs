@@ -16,6 +16,8 @@ public class EnemyCreator : MonoBehaviour
     public GameObject enemyPrefab;
     Dictionary<Sprite, Mesh> enemies = new Dictionary<Sprite, Mesh>();
 
+    UIController uiScript;
+
     TMP_InputField lifeField;
 
     public Transform figurineSpawn;
@@ -30,6 +32,8 @@ public class EnemyCreator : MonoBehaviour
     
     void Start()
     {
+        uiScript = FindAnyObjectByType<UIController>();
+
         List<GameObject> selectableEnemies = new List<GameObject>();
 
         GameObject scrollviewContent = GetComponentInChildren<ScrollRect>(true).content.gameObject;
@@ -69,6 +73,8 @@ public class EnemyCreator : MonoBehaviour
                 Button enemyButton = enemyImgObj.AddComponent<Button>();
                 enemyButton.onClick.AddListener(() => SelectEnemy(enemyImgObj));
 
+                
+
                 //scrollViewWidth += enemyImg.rectTransform.sizeDelta.x + enemyImg.GetComponentInParent<HorizontalLayoutGroup>().spacing;
 
                 //if (enemyIcons[i] == enemyIcons[0]) scrollViewWidth += enemyImg.GetComponentInParent<HorizontalLayoutGroup>(true).padding.left;
@@ -90,12 +96,13 @@ public class EnemyCreator : MonoBehaviour
     public void AddLife()
     {
         enemyToSpawn.life++;
-        
+
     }
 
     public void SubtractLife()
     {
         enemyToSpawn.life--;
+        if (enemyToSpawn.life <= 0) enemyToSpawn.life = 0;
     }
 
     public void SelectEnemy(GameObject enemyImgObj)
@@ -118,10 +125,12 @@ public class EnemyCreator : MonoBehaviour
     {
         
         GameObject spawnedEnemy = Instantiate(enemyPrefab, figurineSpawn);
+        spawnedEnemy.name = enemyPrefab.name;
         spawnedEnemy.GetComponent<MeshFilter>().mesh = enemyToSpawn.mesh;
         spawnedEnemy.transform.localPosition = Vector3.zero;
         BoxCollider enemyCol = spawnedEnemy.AddComponent<BoxCollider>();
         XRGrabInteractable interactable = spawnedEnemy.GetComponent<XRGrabInteractable>();
+        interactable.activated.AddListener((args) => uiScript.OnFigureSelected(spawnedEnemy));
         XRInteractionManager manager = GameObject.FindAnyObjectByType<XRInteractionManager>(FindObjectsInactive.Include);
         var ixr = (IXRInteractable)interactable; 
         manager.UnregisterInteractable(ixr);
@@ -130,7 +139,8 @@ public class EnemyCreator : MonoBehaviour
         spawnedEnemy.GetComponent<Rigidbody>().useGravity = false;
         spawnedEnemy.GetComponent<EnemyFigure>().hp = enemyToSpawn.life;
         spawnedEnemy.GetComponent<EnemyFigure>().name = enemyToSpawn.name;
+        
 
-        GameObject.FindAnyObjectByType<UIController>().OnEnemyConfigExit();
+        uiScript.OnEnemyConfigExit();
     }
 }
