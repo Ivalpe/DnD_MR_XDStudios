@@ -813,6 +813,7 @@ MonoBehaviour:
   diceFace18: {fileID: 3093577146875526074}
   diceFace19: {fileID: 8173770420924588772}
   diceFace20: {fileID: 35035569409220655}
+  numdice: 20
 --- !u!54 &8134446003848290333
 Rigidbody:
   m_ObjectHideFlags: 0

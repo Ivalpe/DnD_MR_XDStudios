@@ -246,6 +246,7 @@ MonoBehaviour:
   diceFace18: {fileID: 0}
   diceFace19: {fileID: 0}
   diceFace20: {fileID: 0}
+  numdice: 6
 --- !u!54 &2096546176581459110
 Rigidbody:
   m_ObjectHideFlags: 0
