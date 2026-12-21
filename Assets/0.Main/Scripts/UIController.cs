@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using Unity.XR.CoreUtils;
 using System.Linq;
+using TMPro;
 
 
 
@@ -12,15 +13,15 @@ public class UIController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     [SerializeField] Sprite[] mapList;
     [SerializeField] GameObject[] playerPrefabs, creaturePrefabs;
-    [SerializeField] GameObject dMPanel, enemyConfigPanel, mapSelectionPanel, boardObj;
-    [SerializeField] GameObject alterLifeBt, doneBt;
+    [SerializeField] GameObject dMPanel, enemyConfigPanel, mapSelectionPanel, bookPanel, boardObj;
+    [SerializeField] GameObject alterLifeBt, doneBt, bookBt;
     [SerializeField] Material customOutlineMat;
 
    // GameObject lastSelectedCanvas = null;
 
     List<PlayerFigure> activePlayers = new List<PlayerFigure>();
     int prevPlayerCount = 0;
-    public bool alteringLife = false;
+    [HideInInspector] public bool alteringLife = false;
 
     void Start()
     {
@@ -70,6 +71,7 @@ public class UIController : MonoBehaviour
 
         enemyConfigPanel.SetActive(false);
         mapSelectionPanel.SetActive(false);
+        bookPanel.SetActive(false);
         alterLifeBt.SetActive(true);
         doneBt.SetActive(false);
 
@@ -209,6 +211,22 @@ public class UIController : MonoBehaviour
     {
         figure.GetComponent<PlayerFigure>().hp++;
         
+    }
+
+    public void OnToggleBook()
+    {
+        bookPanel.SetActive(!bookPanel.activeSelf);
+
+        SetButtonInteractivity(dMPanel.GetComponentsInChildren<Button>(true), !bookPanel.activeSelf);
+        bookBt.GetComponent<Button>().interactable = true;
+
+        bookBt.GetComponentInChildren<TextMeshProUGUI>().text = bookPanel.activeSelf? "Close Book" : "Open Book";
+
+    }
+
+    public void OnExitBook()
+    {
+        bookPanel.SetActive(false);
     }
 
     public void OnSubtractLife(GameObject figure)

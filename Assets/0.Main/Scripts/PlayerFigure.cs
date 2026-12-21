@@ -8,6 +8,29 @@ using TMPro;
 public class PlayerFigure : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private enum PlayerType
+    {
+        None,
+        //Artificer,
+        Barbarian,
+        Bard,
+        //Cleric,
+        Druid,
+        Fighter,
+        //Monk,
+        //Ranger,
+        //Rogue,
+        //Paladin,
+        Sorcerer,
+        //Warlock,
+        //Wizard
+    }
+
+    int idx = 0;
+
+    [SerializeField] PlayerType playerType;
+
+    [SerializeField] Mesh[] playerMeshes;
 
     public int hp = 10;
 
@@ -16,6 +39,8 @@ public class PlayerFigure : MonoBehaviour
     Renderer rend;
 
     List<Material> playerFigureMats = new List<Material>();
+
+    Mesh playerMesh;
 
     [SerializeField] Material deadMaterial;
     void Start()
@@ -33,8 +58,21 @@ public class PlayerFigure : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //idx = (int)playerType;
+        //if(playerType != PlayerType.None && playerMeshes.Length > 0 && idx >= 0 && idx < playerMeshes.Length)
+        //{
+        //    playerMesh = playerMeshes[idx];
+            
+        //}
+        //else
+        //{
+        //    playerMesh = Resources.GetBuiltinResource<Mesh>("Capsule.fbx"); 
+        //}
 
-        if(lifeEditor.isActiveAndEnabled) lifeEditor.gameObject.GetComponentInChildren<TMP_InputField>(true).text = hp.ToString();
+        //GetComponent<MeshFilter>().mesh = playerMesh;
+
+
+        if (lifeEditor.isActiveAndEnabled) lifeEditor.gameObject.GetComponentInChildren<TMP_InputField>(true).text = hp.ToString();
 
         if (dead)
         {
