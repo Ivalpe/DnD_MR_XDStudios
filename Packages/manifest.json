@@ -2,7 +2,6 @@
   "dependencies": {
     "com.meta.xr.sdk.all": "210.0.0",
     "com.unity.ai.navigation": "2.0.12",
-    "com.unity.feature.development": "1.0.2",
     "com.unity.ide.rider": "3.0.40",
     "com.unity.inputsystem": "1.19.0",
     "com.unity.multiplayer.center": "1.0.1",
@@ -14,6 +13,7 @@
     "com.unity.xr.interaction.toolkit": "3.4.0",
     "com.unity.xr.management": "4.5.4",
     "com.unity.xr.openxr": "1.17.1",
+    "com.volum.holomit": "https://gitlab.i2cat.net/areas/mia/holomit/holomit-sdk.git",
     "com.unity.modules.accessibility": "1.0.0",
     "com.unity.modules.adaptiveperformance": "1.0.0",
     "com.unity.modules.ai": "1.0.0",
