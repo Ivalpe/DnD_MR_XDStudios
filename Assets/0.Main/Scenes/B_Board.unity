@@ -921,6 +921,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 661183426258185053, guid: 52358c5889097b8499f19d5abb67b38c, type: 3}
+      propertyPath: m_InteractionLayers.m_Bits
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 661183426258185053, guid: 52358c5889097b8499f19d5abb67b38c, type: 3}
       propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 681510819}
@@ -1389,6 +1393,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 661183426258185053, guid: 52358c5889097b8499f19d5abb67b38c, type: 3}
+      propertyPath: m_InteractionLayers.m_Bits
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 661183426258185053, guid: 52358c5889097b8499f19d5abb67b38c, type: 3}
       propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 681510819}
@@ -1807,16 +1815,28 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2403521016246423645, guid: aef11bff3f369e04ca07133f9c90cbf2, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.11612
+      objectReference: {fileID: 0}
+    - target: {fileID: 2403521016246423645, guid: aef11bff3f369e04ca07133f9c90cbf2, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.11612
+      objectReference: {fileID: 0}
+    - target: {fileID: 2403521016246423645, guid: aef11bff3f369e04ca07133f9c90cbf2, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.11612
+      objectReference: {fileID: 0}
+    - target: {fileID: 2403521016246423645, guid: aef11bff3f369e04ca07133f9c90cbf2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.192326
+      value: -0.116
       objectReference: {fileID: 0}
     - target: {fileID: 2403521016246423645, guid: aef11bff3f369e04ca07133f9c90cbf2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.4299794
+      value: 1.01
       objectReference: {fileID: 0}
     - target: {fileID: 2403521016246423645, guid: aef11bff3f369e04ca07133f9c90cbf2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.6077172
+      value: 0.62
       objectReference: {fileID: 0}
     - target: {fileID: 2403521016246423645, guid: aef11bff3f369e04ca07133f9c90cbf2, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2075,6 +2095,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 661183426258185053, guid: 52358c5889097b8499f19d5abb67b38c, type: 3}
+      propertyPath: m_InteractionLayers.m_Bits
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 661183426258185053, guid: 52358c5889097b8499f19d5abb67b38c, type: 3}
       propertyPath: m_Activated.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 

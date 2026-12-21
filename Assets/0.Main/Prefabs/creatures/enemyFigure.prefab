@@ -173,7 +173,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   m_InteractionLayers:
-    m_Bits: 1
+    m_Bits: 3
   m_DistanceCalculationMode: 2
   m_SelectMode: 0
   m_FocusMode: 1
