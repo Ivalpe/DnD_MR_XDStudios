@@ -26,6 +26,7 @@ public class PlayerFigure : MonoBehaviour
         //Wizard
     }
 
+    public bool reescaled = false;
     int idx = 0;
 
     [SerializeField] PlayerType playerType;
@@ -99,5 +100,14 @@ public class PlayerFigure : MonoBehaviour
                 return true;
         }
         return false;
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("Socket") && !reescaled)
+        {
+            GetComponent<PlayerScaleWithBoard>().SetScale();
+            reescaled = true;
+        }
     }
 }

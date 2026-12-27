@@ -1,4 +1,3 @@
-using Meta.XR.ImmersiveDebugger.UserInterface.Generic;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using TMPro;
@@ -9,7 +8,7 @@ using UnityEngine.UI;
 public class EnemyFigure : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-
+   
     public int hp = 10;
     public string name = "";
 
@@ -99,6 +98,8 @@ public class EnemyFigure : MonoBehaviour
             firstGrab = true;
             rb.useGravity = true;
             transform.SetParent(null);
+            float scale = GameObject.FindAnyObjectByType<CreateSockets>().PlayerScale() / 15;
+            transform.localScale = new Vector3 (scale, scale, scale);
         }
 
        
