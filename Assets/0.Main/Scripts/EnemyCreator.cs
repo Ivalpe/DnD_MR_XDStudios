@@ -1,6 +1,4 @@
-using Meta.WitAi;
-using Oculus.Interaction;
-using Oculus.Platform;
+
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -139,6 +137,8 @@ public class EnemyCreator : MonoBehaviour
         spawnedEnemy.GetComponent<Rigidbody>().useGravity = false;
         spawnedEnemy.GetComponent<EnemyFigure>().hp = enemyToSpawn.life;
         spawnedEnemy.GetComponent<EnemyFigure>().name = enemyToSpawn.name;
+
+        
         
 
         uiScript.OnEnemyConfigExit();

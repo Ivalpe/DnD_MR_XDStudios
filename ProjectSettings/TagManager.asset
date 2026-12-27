@@ -37,6 +37,11 @@ TagManager:
   - QDSUIToggleCheckboxRadio
   - QDSUIToggleThumbnail
   - Figurine
+  - Board
+  - Socket
+  - PlayerFigurine
+  - Anchor
+  - Target
   layers:
   - Default
   - TransparentFX

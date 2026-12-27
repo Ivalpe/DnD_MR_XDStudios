@@ -141,6 +141,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0dd27b311a81764fbd408607b13e435, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFigure
+  reescaled: 0
   playerType: 1
   playerMeshes:
   - {fileID: 5785419155939154689, guid: be8b259a134ada341b494268a4ad6ab5, type: 3}
@@ -213,7 +214,7 @@ MonoBehaviour:
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
   m_InteractionLayers:
-    m_Bits: 1
+    m_Bits: 3
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -351,7 +352,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23c9a6e2ffb9d934394791a3a1dac194, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScaleWithBoard
-  cs: {fileID: 0}
 --- !u!1001 &7670714075412501380
 PrefabInstance:
   m_ObjectHideFlags: 0
