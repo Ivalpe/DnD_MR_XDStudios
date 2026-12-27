@@ -4,23 +4,33 @@ using UnityEngine.InputSystem;
 
 public class UIWrist : MonoBehaviour
 {
+    [Header("Prefab dice")]
+    public GameObject dice4;
+    public GameObject dice6;
+    public GameObject dice8;
+    public GameObject dice20;
+    [Space(10)]
+    [Header ("Screen")]
     public GameObject screenD4;
     public GameObject screenD6;
     public GameObject screenD8;
     public GameObject screenD20;
+    [Space(10)]
 
+    [Header("Text")]
     public TMP_Text textD4;
     public TMP_Text textD6;
     public TMP_Text textD8;
     public TMP_Text textD20;
+    [Space(10)]
 
     private int numD4 = 0;
     private int numD6 = 0;
     private int numD8 = 0;
     private int numD20 = 0;
 
-    public float time = 0f;
-    public float timer = 1f;
+    private float time = 0f;
+    private float timer = 1f;
 
     private bool pressingD4 = false;
     private bool pressingD6 = false;
@@ -262,6 +272,47 @@ public class UIWrist : MonoBehaviour
             if (!restD20) OnClickD20();
             time = 0f;
             restD20 = false;
+        }
+
+        if (Keyboard.current.digit9Key.wasPressedThisFrame)
+        {
+            if (numD4 > 0)
+            {
+                int i = 1;
+                while (i <= numD4)
+                {
+                    Instantiate(dice4, new Vector3(0*1.5f, 0, 0), Quaternion.identity);
+                    i++;
+                }
+            }
+
+            if (numD6 > 0)
+            {
+                int i = 1;
+                while (i <= numD6)
+                {
+                    Instantiate(dice6, new Vector3(0 * 1.5f, 0, 0), Quaternion.identity);
+                    i++;
+                }
+            }
+            if (numD8 > 0)
+            {
+                int i = 1;
+                while (i <= numD8)
+                {
+                    Instantiate(dice8, new Vector3(0 * 1.5f, 0, 0), Quaternion.identity);
+                    i++;
+                }
+            }
+            if (numD20 > 0)
+            {
+                int i = 1;
+                while (i <= numD20)
+                {
+                    Instantiate(dice20, new Vector3(0 * 1.5f, 0, 0), Quaternion.identity);
+                    i++;
+                }
+            }
         }
     }
 }

@@ -2009,6 +2009,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a06da124f54048245b97a0c8cc810f71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIWrist
+  dice4: {fileID: 7061068405388180498, guid: df55aae1f1fa5aa43b36c60599a14be4, type: 3}
+  dice6: {fileID: 2335791379249085680, guid: 37fd2fbf1487ca44d90ba02c7044472b, type: 3}
+  dice8: {fileID: 6661140433720599901, guid: 28332fe9e6218ee4fb1b5d1d2f0b72d3, type: 3}
+  dice20: {fileID: 3031156803803908839, guid: aef11bff3f369e04ca07133f9c90cbf2, type: 3}
   screenD4: {fileID: 115704595}
   screenD6: {fileID: 1251263423}
   screenD8: {fileID: 2046183566}
@@ -2017,8 +2021,6 @@ MonoBehaviour:
   textD6: {fileID: 1151482083}
   textD8: {fileID: 1556795530}
   textD20: {fileID: 221473587}
-  time: 0
-  timer: 1
 --- !u!114 &994135412
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2928,6 +2930,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a06da124f54048245b97a0c8cc810f71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIWrist
+  dice4: {fileID: 0}
+  dice6: {fileID: 0}
+  dice8: {fileID: 0}
+  dice20: {fileID: 0}
   screenD4: {fileID: 1236014411}
   screenD6: {fileID: 1480066077}
   screenD8: {fileID: 190566398}
@@ -2936,8 +2942,6 @@ MonoBehaviour:
   textD6: {fileID: 1249607647}
   textD8: {fileID: 1290009187}
   textD20: {fileID: 1577779892}
-  time: 0
-  timer: 1
 --- !u!114 &1266184837
 MonoBehaviour:
   m_ObjectHideFlags: 0
