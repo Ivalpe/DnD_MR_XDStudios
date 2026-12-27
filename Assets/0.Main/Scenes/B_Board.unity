@@ -329,7 +329,7 @@ GameObject:
   - component: {fileID: 401817034}
   m_Layer: 0
   m_Name: Table
-  m_TagString: Untagged
+  m_TagString: Board
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -927,10 +927,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Boardmap
       objectReference: {fileID: 0}
-    - target: {fileID: 3499416859703989890, guid: eb03f86b3f501944a833b7c34c0fc7d2, type: 3}
-      propertyPath: m_TagString
-      value: Board
-      objectReference: {fileID: 0}
     - target: {fileID: 6096089491982657009, guid: eb03f86b3f501944a833b7c34c0fc7d2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.002
@@ -974,10 +970,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3499416859703989890, guid: eb03f86b3f501944a833b7c34c0fc7d2, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1511238987}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: eb03f86b3f501944a833b7c34c0fc7d2, type: 3}
 --- !u!1 &1498306947
 GameObject:
@@ -1030,11 +1023,10 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3499416859703989890, guid: eb03f86b3f501944a833b7c34c0fc7d2, type: 3}
   m_PrefabInstance: {fileID: 1414090654}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1511238987
+--- !u!114 &1511238987 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 5586660884216765743, guid: eb03f86b3f501944a833b7c34c0fc7d2, type: 3}
+  m_PrefabInstance: {fileID: 1414090654}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1511238981}
   m_Enabled: 1
@@ -1042,12 +1034,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41cf15769fdfb1d43ba11f09ffc1b71a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreateSockets
-  horBoxes: 40
-  vertBoxes: 20
-  scaleFactor: 5
-  boardDone: 0
-  board: {fileID: 1511238981}
-  socketPrefab: {fileID: 4392133742763925227, guid: 67b42eeaeefa07b4a8286a1caab36df6, type: 3}
 --- !u!1 &1618193592
 GameObject:
   m_ObjectHideFlags: 0
@@ -1947,6 +1933,10 @@ PrefabInstance:
     - target: {fileID: 4150636204700994746, guid: 71f5150cb0a0ccb4d97ee0cfede4f026, type: 3}
       propertyPath: m_Name
       value: DMCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 4150636204700994746, guid: 71f5150cb0a0ccb4d97ee0cfede4f026, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
       objectReference: {fileID: 0}
     - target: {fileID: 4184330744872561343, guid: 71f5150cb0a0ccb4d97ee0cfede4f026, type: 3}
       propertyPath: m_AnchorMax.y

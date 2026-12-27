@@ -30,6 +30,7 @@ public class CreateSockets : MonoBehaviour
     {
         socketPrefabScale = socketPrefab.transform.localScale;
         CreateBoardSockets();
+        
     }
 
     public void CreateBoardSockets()

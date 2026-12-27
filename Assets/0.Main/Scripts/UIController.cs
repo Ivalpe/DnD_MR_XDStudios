@@ -210,11 +210,6 @@ public class UIController : MonoBehaviour
         boardObj.GetComponent<Renderer>().material.SetTexture("_BaseMap", spr.texture);
     }
 
-    public void OnAddLife(GameObject figure)
-    {
-        figure.GetComponent<PlayerFigure>().hp++;
-        
-    }
 
     public void OnToggleBook()
     {
@@ -230,13 +225,6 @@ public class UIController : MonoBehaviour
     public void OnExitBook()
     {
         bookPanel.SetActive(false);
-    }
-
-    public void OnSubtractLife(GameObject figure)
-    {
-        
-        if(figure.GetComponent<PlayerFigure>().hp > 0) figure.GetComponent<PlayerFigure>().hp--;
-        
     }
 
 }

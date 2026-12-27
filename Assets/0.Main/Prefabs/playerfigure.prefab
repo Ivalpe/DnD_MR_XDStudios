@@ -47,6 +47,7 @@ GameObject:
   - component: {fileID: 7933464749334184562}
   - component: {fileID: 661183426258185053}
   - component: {fileID: 9029646563219743810}
+  - component: {fileID: 7881890716109574692}
   m_Layer: 0
   m_Name: playerfigure
   m_TagString: PlayerFigurine
@@ -141,16 +142,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0dd27b311a81764fbd408607b13e435, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFigure
-  reescaled: 0
-  playerType: 1
+  _name: 
+  hp: 10
+  boardTaps:
+  - {fileID: 8300000, guid: 17ca8cdd77e81eb4eb18a9fe4d684f59, type: 3}
+  - {fileID: 8300000, guid: c0a6075e59548524fa50122cae5918a9, type: 3}
+  - {fileID: 8300000, guid: 7fd3ba1276c3c184b892eccbbedafc91, type: 3}
+  - {fileID: 8300000, guid: a05e5d52b2dbbba41ae0b88764aa5195, type: 3}
+  - {fileID: 8300000, guid: 2510128507dd52940bd2fd387657f6d6, type: 3}
+  - {fileID: 8300000, guid: 1ee6bb6d5cf384940ad7e84e6b16b61a, type: 3}
+  - {fileID: 8300000, guid: 83265269f071b4e429930bafe84d51fd, type: 3}
+  - {fileID: 8300000, guid: 69e7d408f4300d84e91e3f747d11bf79, type: 3}
+  - {fileID: 8300000, guid: 6d1afdcc9cf817640a6da9aa8557e0c2, type: 3}
+  - {fileID: 8300000, guid: 26c5f96c3b84427458dd6ad1235c543b, type: 3}
+  deadMaterial: {fileID: 2100000, guid: e2c1da9aa40ebd34c9edb28b56c6f5ef, type: 2}
   playerMeshes:
   - {fileID: 5785419155939154689, guid: be8b259a134ada341b494268a4ad6ab5, type: 3}
   - {fileID: 2787222500559493678, guid: 21a8086613cd7d145aebc31a5b48eb27, type: 3}
   - {fileID: 1203600554651575516, guid: dc229001ec458da4aaae50074128fb22, type: 3}
   - {fileID: 1744508815841717229, guid: 9962f1f70edf1754496c02a7f6698f3e, type: 3}
   - {fileID: 1525668596471063648, guid: dbc7ac6b91bf91842a200fedf14954f6, type: 3}
-  hp: 10
-  deadMaterial: {fileID: 2100000, guid: e2c1da9aa40ebd34c9edb28b56c6f5ef, type: 2}
+  reescaled: 0
 --- !u!65 &8021779246886042128
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -352,6 +364,103 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23c9a6e2ffb9d934394791a3a1dac194, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScaleWithBoard
+--- !u!82 &7881890716109574692
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7935397897134254741}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 0.3
+  MaxDistance: 1.5
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &7670714075412501380
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -507,6 +616,10 @@ PrefabInstance:
     - target: {fileID: 6804605560009483872, guid: 2b30491c0b64c6b44bc11ed3d073d90b, type: 3}
       propertyPath: m_Name
       value: FigureCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 6804605560009483872, guid: 2b30491c0b64c6b44bc11ed3d073d90b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
