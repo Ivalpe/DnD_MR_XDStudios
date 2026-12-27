@@ -327,7 +327,6 @@ GameObject:
   - component: {fileID: 401817036}
   - component: {fileID: 401817035}
   - component: {fileID: 401817034}
-  - component: {fileID: 401817038}
   m_Layer: 0
   m_Name: Table
   m_TagString: Untagged
@@ -428,24 +427,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &401817038
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 401817033}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41cf15769fdfb1d43ba11f09ffc1b71a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CreateSockets
-  horBoxes: 40
-  vertBoxes: 40
-  scaleFactor: 10
-  boardDone: 0
-  board: {fileID: 401817033}
-  socketPrefab: {fileID: 4392133742763925227, guid: 67b42eeaeefa07b4a8286a1caab36df6, type: 3}
 --- !u!114 &681510819 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6125783543093364144, guid: 71f5150cb0a0ccb4d97ee0cfede4f026, type: 3}
@@ -961,7 +942,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CreateSockets
   horBoxes: 40
   vertBoxes: 20
-  scaleFactor: 10
+  scaleFactor: 5
   boardDone: 0
   board: {fileID: 1511238981}
   socketPrefab: {fileID: 4392133742763925227, guid: 67b42eeaeefa07b4a8286a1caab36df6, type: 3}
