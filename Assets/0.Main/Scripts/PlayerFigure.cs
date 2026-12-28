@@ -57,12 +57,12 @@ public class PlayerFigure : Figure
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("Board"))
-        {
-            pieceSource.pitch = Random.Range(-0.5f, 2f);
-            pieceSource.volume = Random.Range(0.5f, 1.1f);
-            pieceSource.PlayOneShot(boardTaps[Random.Range(0, boardTaps.Length)]);
-        }
+        //if (other.gameObject.CompareTag("Board"))
+        //{
+        //    pieceSource.pitch = Random.Range(-0.5f, 2f);
+        //    pieceSource.volume = Random.Range(0.5f, 1.1f);
+        //    pieceSource.PlayOneShot(boardTaps[Random.Range(0, boardTaps.Length)]);
+        //}
         if (other.gameObject.CompareTag("Socket") && !reescaled)
         {
             GetComponent<PlayerScaleWithBoard>().SetScale();

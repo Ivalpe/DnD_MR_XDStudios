@@ -88,7 +88,7 @@ public class EnemyCreator : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        lifeField.text = enemyToSpawn.life.ToString();
+        if(lifeField) lifeField.text = enemyToSpawn.life.ToString();
     }
 
     public void AddLife()

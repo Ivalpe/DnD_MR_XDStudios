@@ -13,9 +13,11 @@ public class UIController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     [SerializeField] Sprite[] mapList;
     [SerializeField] GameObject[] playerPrefabs, creaturePrefabs;
-    [SerializeField] GameObject dMPanel, enemyConfigPanel, mapSelectionPanel, bookPanel, boardObj;
-    [SerializeField] GameObject alterLifeBt, doneBt, bookBt;
+    [SerializeField] GameObject dMPanel, enemyConfigPanel, mapSelectionPanel, bookPanel, musicPanel, boardObj;
+    [SerializeField] GameObject alterLifeBt, doneBt, bookBt, musicBt;
     [SerializeField] Material customOutlineMat;
+    [SerializeField] AudioClip[] musicTracks;
+    [SerializeField] AudioSource musicSource;
 
    // GameObject lastSelectedCanvas = null;
 
@@ -29,7 +31,7 @@ public class UIController : MonoBehaviour
 
         GameObject scrollviewContent = mapSelectionPanel.GetComponentInChildren<ScrollRect>(true).content.gameObject;
 
-        float scrollViewHeight = 0;
+        float mapScrollViewHeight = 0;
 
         if (scrollviewContent.transform.childCount > 0)
         {
@@ -43,10 +45,10 @@ public class UIController : MonoBehaviour
         {
             GameObject mapImgObj = new GameObject(map.name.ToLower());
             mapImgObj.transform.SetParent(scrollviewContent.transform);
-            
+
             mapImgObj.transform.localScale = Vector3.one;
-            
-   
+
+
             Image mapImg = mapImgObj.AddComponent<Image>();
             //mapImg.preserveAspect = true;
             mapImg.rectTransform.sizeDelta = new Vector2(300, 150);
@@ -58,23 +60,84 @@ public class UIController : MonoBehaviour
 
             // "()" means the OnClick() method requires no arguments
             mapButton.onClick.AddListener(() => SetBoardImage(mapImg.sprite));
-            
-            selectableMaps.Add(mapImgObj);
-            scrollViewHeight += (mapImg.rectTransform.sizeDelta.y + mapImg.GetComponentInParent<VerticalLayoutGroup>(true).spacing);
 
-            if (map == mapList[0]) scrollViewHeight += mapImg.GetComponentInParent<VerticalLayoutGroup>(true).padding.top;
+            selectableMaps.Add(mapImgObj);
+            mapScrollViewHeight += (mapImg.rectTransform.sizeDelta.y + mapImg.GetComponentInParent<VerticalLayoutGroup>(true).spacing);
+
+            if (map == mapList[0]) mapScrollViewHeight += mapImg.GetComponentInParent<VerticalLayoutGroup>(true).padding.top;
         }
 
-        
-        RectTransform scrollviewRect = scrollviewContent.GetComponentInChildren<RectTransform>(true);
-        scrollviewRect.sizeDelta = new Vector2(0, scrollViewHeight);
+        List<GameObject> selectableTracks = new List<GameObject>();
+        RectTransform mapScrollviewRect = scrollviewContent.GetComponentInChildren<RectTransform>(true);
+        mapScrollviewRect.sizeDelta = new Vector2(0, mapScrollViewHeight);
+
+        GameObject musicScrollviewContent = musicPanel.GetComponentInChildren<ScrollRect>(true).content.gameObject;
+
+        float musicScrollViewHeight = 0;
+
+        //if (musicScrollviewContent.transform.childCount > 0)
+        //{
+        //    foreach (Transform child in musicScrollviewContent.transform)
+        //    {
+        //        Destroy(child.gameObject);
+        //    }
+        //}
+
+
+        for (int i = 0; i < musicTracks.Length; i++)
+        {
+            GameObject musicTrackObj = new GameObject(musicTracks[i].name);
+            musicTrackObj.transform.SetParent(musicScrollviewContent.transform);
+            RectTransform trackBtTransform = musicTrackObj.AddComponent<RectTransform>();
+            trackBtTransform.localScale = Vector3.one;
+            trackBtTransform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+
+            Button trackButton = musicTrackObj.AddComponent<Button>();
+            
+            
+            trackBtTransform.sizeDelta = new Vector2(325, 50);
+            AudioClip currentTrack = musicTracks[i];
+            trackButton.onClick.AddListener(() => SwitchBGM(currentTrack));
+
+            Image trackBtImage = musicTrackObj.AddComponent<Image>();
+           
+
+            Outline trackOutline = musicTrackObj.AddComponent<Outline>();
+            trackOutline.effectColor = Color.orange;
+            trackOutline.effectDistance = new Vector2(7.0f, 7.0f);
+            trackOutline.enabled = false;
+
+            GameObject musicTrackText = new GameObject($"Music Track {i} Text");
+            musicTrackText.transform.SetParent(musicTrackObj.transform);
+
+           
+            TextMeshProUGUI trackBtText = musicTrackText.AddComponent<TextMeshProUGUI>();
+            trackBtText.text = musicTrackObj.name;
+            trackBtText.color = Color.black;
+            trackBtText.fontSize = 18;
+            trackBtText.alignment = TextAlignmentOptions.Center;
+
+            musicTrackText.GetComponent<RectTransform>().localScale = Vector3.one;
+            musicTrackText.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+            musicTrackText.GetComponent<RectTransform>().sizeDelta = new Vector2(325, 50);
+
+            musicScrollViewHeight += trackBtTransform.sizeDelta.y + trackButton.GetComponentInParent<VerticalLayoutGroup>(true).spacing;
+
+            if (musicTracks[i] == musicTracks[0]) musicScrollViewHeight += trackButton.GetComponentInParent<VerticalLayoutGroup>(true).padding.top;
+
+        }
+
+        RectTransform musicScrollviewRect = musicScrollviewContent.GetComponentInChildren<RectTransform>(true);
+        musicScrollviewRect.sizeDelta = new Vector2(0, musicScrollViewHeight);
 
         enemyConfigPanel.SetActive(false);
         mapSelectionPanel.SetActive(false);
         bookPanel.SetActive(false);
+        musicPanel.SetActive(false);
+
         alterLifeBt.SetActive(true);
         doneBt.SetActive(false);
-
+        
         SetPlayerOutlineSize(0);
     }
 
@@ -227,4 +290,27 @@ public class UIController : MonoBehaviour
         bookPanel.SetActive(false);
     }
 
+    public void OnToggleMusicSelection()
+    {
+        musicPanel.SetActive(!musicPanel.activeSelf);
+
+        SetButtonInteractivity(dMPanel.GetComponentsInChildren<Button>(true), !musicPanel.activeSelf);
+        musicBt.GetComponent<Button>().interactable = true;
+
+        musicBt.GetComponentInChildren<TextMeshProUGUI>().text = musicPanel.activeSelf ? "Done" : "Select Music";
+    }
+
+    public void OnExitMusicSelection()
+    {
+        musicPanel.SetActive(false);
+    }
+
+    public void SwitchBGM(AudioClip musicTrack)
+    {
+        musicSource.Stop();
+
+        if (musicTrack == null) return;
+        musicSource.clip = musicTrack;
+        musicSource.Play();
+    }
 }
