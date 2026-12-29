@@ -1,0 +1,55 @@
+{
+    "version": 4,
+    "camera_type": "orbbec",
+    "general_config": {
+        "log_level": "debug"
+    },
+    "config":{
+        "general":{
+            "camera_config": {
+                "fps": 30,
+                "color_height": 1080,
+                "depth_height": 576,
+                "alignment": "depth2color"
+            },
+            "processing": {
+                "threshold_near": 0.5,
+                "threshold_far": 2.0,
+                "mask_color": true,
+                "bounding_box": {
+                        "xMin": -1.5,
+                        "xMax": 1.5,
+                        "yMin": -0.5,
+                        "yMax": 2.5,
+                        "zMin": -1.5,
+                        "zMax": 1.5
+                    }
+            },
+            "device":{
+                "_color_exposure": 500,
+                "_color_brightness": 128,
+                "_color_contrast": 5,
+                "_color_saturation": 0,
+                "_color_sharpness": 2,
+                "_color_white_balance": 4500,
+                "_color_gain": 128,
+                "_color_power_line_frquency": 1,
+
+                "__Recorder__": "recorder",
+                "input_path": "",
+                "input_config": "cameraconfig",
+                "input_calib": "metadata",
+                "framerate_config": "timestamps",
+                "loop_frames": true,
+                "allow_frame_loss": true,
+                "ensure_first": false,
+                "first_frame": 0,
+                "last_frame": -1,
+
+                "__Orbbec__": "orbbec",
+                "num_devices": -1,
+                "primary_serial": ""
+            }
+        }
+    }
+}
