@@ -1,12 +1,17 @@
+
 using UnityEngine;
-using UnityEngine.Assertions.Must;
+
 using UnityEngine.UIElements;
+
+
 
 public class CreateSockets : MonoBehaviour
 {
     //board size
     public int horBoxes;
     public int vertBoxes;
+
+    public float scaleFactor = 10;
 
     //MOMENTARY FIX NOT PERMANENT
     public bool boardDone = false;
@@ -25,6 +30,7 @@ public class CreateSockets : MonoBehaviour
     {
         socketPrefabScale = socketPrefab.transform.localScale;
         CreateBoardSockets();
+        
     }
 
     public void CreateBoardSockets()
@@ -47,8 +53,8 @@ public class CreateSockets : MonoBehaviour
         float startingPosX = startingPos.x;
         float startingPosZ = startingPos.z;
 
-        scaleX = (horLength / horBoxes) / 2;
-        scaleZ = (vertLength / vertBoxes) / 2;
+        scaleX = (horLength / horBoxes) * scaleFactor;
+        scaleZ = (vertLength / vertBoxes) * scaleFactor;
 
         for (int i = 0; i < horBoxes; i++)
         {
@@ -71,12 +77,12 @@ public class CreateSockets : MonoBehaviour
         return scaleX >= scaleZ ? scaleZ : scaleX;
     }
 
-    //private void Update()
-    //{
-    //    Renderer boardRenderer = board.GetComponent<Renderer>();
-    //    float horLength = boardRenderer.bounds.size.x;
-    //    float vertLength = boardRenderer.bounds.size.z;
+    private void Update()
+    {
+        Renderer boardRenderer = board.GetComponent<Renderer>();
+        float horLength = boardRenderer.bounds.size.x;
+        float vertLength = boardRenderer.bounds.size.z;
 
-    //    Debug.Log("X: " + horLength + " Z: " + vertLength);
-    //}
+        //Debug.Log("X: " + horLength + " Z: " + vertLength);
+    }
 }

@@ -46,6 +46,7 @@ GameObject:
   - component: {fileID: -4426782721197283942}
   - component: {fileID: 5110108638067874738}
   - component: {fileID: 3247738011539176864}
+  - component: {fileID: 3450398311348561704}
   m_Layer: 0
   m_Name: enemyFigure
   m_TagString: Figurine
@@ -63,7 +64,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: -0.1464, y: 0.933, z: 0.632}
-  m_LocalScale: {x: 0.012, y: 0.012, z: 0.012}
+  m_LocalScale: {x: 0.02, y: 0.02, z: 0.02}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 8178953250881463356}
@@ -323,12 +324,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a40c043d6d958a44d80c14334cccc2d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyFigure
+  _name: 
   hp: 10
-  name: 
+  boardTaps:
+  - {fileID: 8300000, guid: 17ca8cdd77e81eb4eb18a9fe4d684f59, type: 3}
+  - {fileID: 8300000, guid: c0a6075e59548524fa50122cae5918a9, type: 3}
+  - {fileID: 8300000, guid: 7fd3ba1276c3c184b892eccbbedafc91, type: 3}
+  - {fileID: 8300000, guid: a05e5d52b2dbbba41ae0b88764aa5195, type: 3}
+  - {fileID: 8300000, guid: 2510128507dd52940bd2fd387657f6d6, type: 3}
+  - {fileID: 8300000, guid: 1ee6bb6d5cf384940ad7e84e6b16b61a, type: 3}
+  - {fileID: 8300000, guid: 83265269f071b4e429930bafe84d51fd, type: 3}
+  - {fileID: 8300000, guid: 69e7d408f4300d84e91e3f747d11bf79, type: 3}
+  - {fileID: 8300000, guid: 6d1afdcc9cf817640a6da9aa8557e0c2, type: 3}
+  - {fileID: 8300000, guid: 26c5f96c3b84427458dd6ad1235c543b, type: 3}
+  deadMaterial: {fileID: 2100000, guid: e2c1da9aa40ebd34c9edb28b56c6f5ef, type: 2}
   upArrow: {fileID: 7967392175129973487}
   downArrow: {fileID: 5483606532533308919}
   targetRot: {x: 0.05, y: 0.45, z: 0}
-  deadMaterial: {fileID: 2100000, guid: e2c1da9aa40ebd34c9edb28b56c6f5ef, type: 2}
 --- !u!114 &3247738011539176864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -352,6 +364,103 @@ MonoBehaviour:
   m_MinimumScaleRatio: 0.25
   m_MaximumScaleRatio: 2
   m_ScaleMultiplier: 0.25
+--- !u!82 &3450398311348561704
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4863367367971785009}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 0.3
+  MaxDistance: 1.5
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &8897729990756551348
 PrefabInstance:
   m_ObjectHideFlags: 0

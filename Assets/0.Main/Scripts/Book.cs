@@ -39,6 +39,10 @@ public class BookController : MonoBehaviour
     public UnityEvent onPageFlipStarted;
     public UnityEvent<int, int> onSpreadChanged; // (currentSpread, maxSpread)
 
+    [Header("Audio Settings")]
+    AudioSource pageSource;
+    public AudioClip[] pageFlipsSFX;
+
     private Image[] pageImages;
     private Coroutine flipQueueCoroutine;
 
@@ -86,6 +90,8 @@ public class BookController : MonoBehaviour
             pageSlider.wholeNumbers = true;
             pageSlider.onValueChanged.AddListener(OnSliderValueChanged);
         }
+
+        pageSource = GetComponent<AudioSource>();
     }
 
     public void OpenBook(string fullFolderPath)
@@ -334,6 +340,7 @@ public class BookController : MonoBehaviour
         float duration = 1f / Mathf.Max(0.1f, flipsPerSecond);
         float elapsed = 0f;
         float liftZ = flipPositiveY ? -Mathf.Abs(turnLiftDistance) : Mathf.Abs(turnLiftDistance);
+        PlayPageTurnSFX();
 
         while (elapsed < duration)
         {
@@ -355,6 +362,8 @@ public class BookController : MonoBehaviour
             if (!swappedHalfway && eased >= 0.5f)
             {
                 swappedHalfway = true;
+                
+                
                 pageImages[sheetIndex].sprite = otherSideSprite;
                 SetImageMirroredForLeftSide(sheetIndex, landingOnLeft);
             }
@@ -384,6 +393,14 @@ public class BookController : MonoBehaviour
             Sprite s = pageLoader.GetCachedSprite(rightDoc);
             if (s != null) pageImages[activeRightSheet].sprite = s;
         }
+    }
+
+    void PlayPageTurnSFX()
+    {
+        pageSource.pitch = Random.Range(0.5f, 1.5f);
+        pageSource.volume = Random.Range(0.8f, 1.2f);
+        pageSource.PlayOneShot(pageFlipsSFX[Random.Range(0, pageFlipsSFX.Length)]);
+
     }
 
     // --- Spread Mapping ---

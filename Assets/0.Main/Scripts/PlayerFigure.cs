@@ -5,7 +5,7 @@ using UnityEngine.UI;
 using System.Linq;
 using TMPro;
 
-public class PlayerFigure : MonoBehaviour
+public class PlayerFigure : Figure
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private enum PlayerType
@@ -26,43 +26,26 @@ public class PlayerFigure : MonoBehaviour
         //Wizard
     }
 
-    int idx = 0;
-
-    [SerializeField] PlayerType playerType;
+    PlayerType playerType;
+    Mesh playerMesh;
 
     [SerializeField] Mesh[] playerMeshes;
 
-    public int hp = 10;
+    public bool reescaled = false;
 
-    bool dead = false;
-    Canvas lifeEditor;
-    Renderer rend;
-
-    List<Material> playerFigureMats = new List<Material>();
-
-    Mesh playerMesh;
-
-    [SerializeField] Material deadMaterial;
-    void Start()
+    void Awake()
     {
-        lifeEditor = GetComponentInChildren<Canvas>(true);
-        lifeEditor.gameObject.SetActive(false);
-        rend = GetComponent<Renderer>();
-        if (rend)
-        {
-            playerFigureMats.Clear();
-            rend.GetMaterials(playerFigureMats);
-        }
+
+        base.pieceSource = GetComponent<AudioSource>();
     }
 
-    // Update is called once per frame
     void Update()
     {
         //idx = (int)playerType;
         //if(playerType != PlayerType.None && playerMeshes.Length > 0 && idx >= 0 && idx < playerMeshes.Length)
         //{
         //    playerMesh = playerMeshes[idx];
-            
+
         //}
         //else
         //{
@@ -70,34 +53,22 @@ public class PlayerFigure : MonoBehaviour
         //}
 
         //GetComponent<MeshFilter>().mesh = playerMesh;
-
-
-        if (lifeEditor.isActiveAndEnabled) lifeEditor.gameObject.GetComponentInChildren<TMP_InputField>(true).text = hp.ToString();
-
-        if (dead)
-        {
-            if(!ContainsMaterial(rend.materials, deadMaterial))
-              rend.AddMaterial(deadMaterial);
-        }
-        else
-        {
-            if (ContainsMaterial(rend.materials, deadMaterial))
-              rend.SetMaterials(playerFigureMats);
-        }
-
-        dead = hp <= 0 ? true : false;
-
     }
 
-
-    bool ContainsMaterial(Material[] matArr, Material targetMat)
+    private void OnTriggerEnter(Collider other)
     {
-
-        foreach(var mat in matArr)
+        //if (other.gameObject.CompareTag("Board"))
+        //{
+        //    pieceSource.pitch = Random.Range(-0.5f, 2f);
+        //    pieceSource.volume = Random.Range(0.5f, 1.1f);
+        //    pieceSource.PlayOneShot(boardTaps[Random.Range(0, boardTaps.Length)]);
+        //}
+        if (other.gameObject.CompareTag("Socket") && !reescaled)
         {
-            if (mat.name.Contains(targetMat.name)) // materials get added as instances so they are never equal
-                return true;
+            GetComponent<PlayerScaleWithBoard>().SetScale();
+            reescaled = true;
         }
-        return false;
     }
+
+
 }

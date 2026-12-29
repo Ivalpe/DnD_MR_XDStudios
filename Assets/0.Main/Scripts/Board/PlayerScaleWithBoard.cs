@@ -6,24 +6,28 @@ public class PlayerScaleWithBoard : MonoBehaviour
 
     //MOMENTARY FIX NOT PERMANENT
     bool changedScale = false;
-    public CreateSockets cs;
+    CreateSockets cs;
     void Start()
     {
-        
+        cs = GameObject.FindAnyObjectByType<CreateSockets>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        //MOMENTARY FIX NOT PERMANENT
-        if (!changedScale && cs.boardDone)
-        {
-            SetScale();
-            changedScale = true;
-        }
+        if(!cs) 
+            cs = GameObject.FindAnyObjectByType<CreateSockets>();
+
+        if (!cs) return;
+        ////MOMENTARY FIX NOT PERMANENT
+        //if (!changedScale && cs.boardDone)
+        //{
+        //    SetScale();
+        //    changedScale = true;
+        //}
     }
 
-    void SetScale()
+    public void SetScale()
     {
         float scale = cs.PlayerScale();
         this.transform.localScale = new Vector3(scale, scale, scale);
