@@ -47,7 +47,7 @@ PlayerSettings:
   defaultScreenWidthWeb: 960
   defaultScreenHeightWeb: 600
   m_StereoRenderingPath: 2
-  m_ActiveColorSpace: 0
+  m_ActiveColorSpace: 1
   unsupportedMSAAFallback: 0
   m_SpriteBatchMaxVertexCount: 65535
   m_SpriteBatchVertexThreshold: 300
@@ -146,8 +146,10 @@ PlayerSettings:
   tvOSBundleVersion: 1.0
   bundleVersion: 3.4.0
   preloadedAssets:
-  - {fileID: -7144886787064799855, guid: fba6072275013e6448e381f83d131b7f, type: 2}
-  - {fileID: 7024958061128728691, guid: b3d6b35d61e660d4c913b7ea43290bdc, type: 2}
+  - {fileID: 11400000, guid: a8fe99ce4ef1ce74180c0055e3593490, type: 2}
+  - {fileID: 8979614081036821963, guid: b3d6b35d61e660d4c913b7ea43290bdc, type: 2}
+  - {fileID: 11400000, guid: ebb2d7374f66835449e91a2038b529c7, type: 2}
+  - {fileID: -345382008754836953, guid: fba6072275013e6448e381f83d131b7f, type: 2}
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   m_HolographicPauseOnTrackingLoss: 1
@@ -596,7 +598,7 @@ PlayerSettings:
     m_APIs: 0b000000
     m_Automatic: 0
   - m_BuildTarget: WindowsStandaloneSupport
-    m_APIs: 1200000002000000
+    m_APIs: 02000000
     m_Automatic: 0
   m_BuildTargetVRSettings: []
   m_DefaultShaderChunkSizeInMB: 16

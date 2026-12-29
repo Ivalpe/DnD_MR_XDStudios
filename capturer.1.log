@@ -1,0 +1,497 @@
+[2026-Dec-29 16:23:43.381] [HoloCapturer] [info] [tid 47032] Setting Context callback
+[2026-Dec-29 16:23:44.384] [CapturerContext] [info] [tid 47032] info: This is a test message: info, info
+[2026-Dec-29 16:23:45.384] [CapturerContext] [warning] [tid 47032] warn: This is a test message: warn, warn
+[2026-Dec-29 16:23:46.385] [CapturerContext] [warning] [tid 47032] WARN_END_OF_RECORDING: This is a test message: warn, WARN_END_OF_RECORDING
+[2026-Dec-29 16:23:47.387] [CapturerContext] [error] [tid 47032] ERROR_CAMERA_LOST: This is a test message: error, ERROR_CAMERA_LOST
+[2026-Dec-29 16:23:48.388] [CapturerContext] [error] [tid 47032] ERROR_CAMERA_TYPE_NOT_SUPORTED: This is a test message: error, ERROR_CAMERA_TYPE_NOT_SUPORTED
+[2026-Dec-29 16:23:49.389] [CapturerContext] [error] [tid 47032] ERROR_NO_CAMERAS_FOUND: This is a test message: error, ERROR_NO_CAMERAS_FOUND
+[2026-Dec-29 16:23:50.390] [CapturerContext] [critical] [tid 47032] critical: This is a test message: critical, critical
+[2026-Dec-29 16:23:51.390] [CapturerContext] [warning] [tid 47032] warn: This is a test message from PipelineTester.cs!!
+[2026-Dec-29 16:23:51.391] [HoloCapturer] [info] [tid 47032] Setting Context callback
+[2026-Dec-29 16:23:51.393] [HoloCapturer] [info] [tid 33520] Creating Capturer
+[2026-Dec-29 16:23:51.393] [Config] [info] [tid 33520] Using config file ./cameraconfig.json
+[2026-Dec-29 16:23:51.393] [Config] [info] [tid 33520] JSON read: 
+{
+    "camera_type": "orbbec",
+    "config": {
+        "general": {
+            "camera_config": {
+                "alignment": "depth2color",
+                "color_height": 1080,
+                "depth_height": 576,
+                "fps": 30
+            },
+            "device": {
+                "__Orbbec__": "orbbec",
+                "__Recorder__": "recorder",
+                "_color_brightness": 128,
+                "_color_contrast": 5,
+                "_color_exposure": 500,
+                "_color_gain": 128,
+                "_color_power_line_frquency": 1,
+                "_color_saturation": 0,
+                "_color_sharpness": 2,
+                "_color_white_balance": 4500,
+                "allow_frame_loss": true,
+                "ensure_first": false,
+                "first_frame": 0,
+                "framerate_config": "timestamps",
+                "input_calib": "metadata",
+                "input_config": "cameraconfig",
+                "input_path": "",
+                "last_frame": -1,
+                "loop_frames": true,
+                "num_devices": -1,
+                "primary_serial": ""
+            },
+            "processing": {
+                "bounding_box": {
+                    "xMax": 1.5,
+                    "xMin": -1.5,
+                    "yMax": 2.5,
+                    "yMin": -0.5,
+                    "zMax": 1.5,
+                    "zMin": -1.5
+                },
+                "mask_color": true,
+                "threshold_far": 2.0,
+                "threshold_near": 0.5
+            }
+        }
+    },
+    "general_config": {
+        "log_level": "debug"
+    },
+    "version": 4
+}
+[2026-Dec-29 16:23:51.393] [Config] [info] [tid 33520] Parsing V4 config file.
+[2026-Dec-29 16:23:51.393] [HoloCapturer] [info] [tid 33520] log level config debug
+[2026-Dec-29 16:23:51.393] [HoloCapturer] [info] [tid 33520] CreateReconstructor - GP: true - Normals: false - copyCPU: false - blockProc: true
+[2026-Dec-29 16:23:51.393] [Capturer] [info] [tid 33520] Starting capturer. . .
+[2026-Dec-29 16:23:51.393] [OrbbecCameraManager] [info] [tid 19180] Using OrbbecSDK version: 20706
+[2026-Dec-29 16:23:51.393] [OrbbecCameraManager] [info] [tid 19180] Cameras will use: color_height 1080, depth_height 576, fps: 30
+[2026-Dec-29 16:23:51.394] [OrbbecCameraManager] [debug] [tid 19180] Parsed primary device configuration. Primary found: false
+[2026-Dec-29 16:23:51.394] [OrbbecCameraManager] [info] [tid 19180] OrbbecSDK Extensions next to compiled file C:\Users\Ivalpe2\Documents\GitHub\DnD_MR_XDStudios\Library\PackageCache\com.volum.holomit@4a6faa72c750\Runtime\Holo-Technology\Plugins\Windows\x86_64
+[2026-Dec-29 16:23:51.403] [OrbbecCameraManager] [debug] [tid 19180] Setting Orbbec log level debug
+[2026-Dec-29 16:23:53.456] [OrbbecCameraManager] [debug] [tid 19180] Set callback for camera disconnection with id 1
+[2026-Dec-29 16:23:53.456] [OrbbecCameraManager] [debug] [tid 19180] Looking for -1 devices configured in the camera config
+[2026-Dec-29 16:23:53.456] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:23:54.456] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:23:55.456] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:23:56.457] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:23:57.458] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:23:57.458] [OrbbecCameraManager] [error] [tid 19180] After 5 m_tries, 0 devices were found but -1 were solicited. Check all cameras are connected
+[2026-Dec-29 16:23:57.458] [CapturerContext] [error] [tid 19180] ERROR_NO_CAMERAS_FOUND: Camera manager could not find any cameras, aborting . . .
+[2026-Dec-29 16:23:57.460] [HoloCapturer] [error] [tid 33520] Error creating the capturer: CameraManager failed to init with any cameras, check logs for more information.
+[2026-Dec-29 16:23:57.460] [Capturer] [debug] [tid 33520] destructor called
+[2026-Dec-29 16:23:57.460] [Capturer] [info] [tid 33520] Stopping capturer...
+[2026-Dec-29 16:23:57.460] [Capturer] [info] [tid 33520] Capturer stopped properly
+[2026-Dec-29 16:23:57.460] [Capturer] [debug] [tid 33520] Dropping logger. Bye!
+[2026-Dec-29 16:23:57.460] [Capturer] [info] [tid 19180] Stopping readers
+[2026-Dec-29 16:23:57.460] [Capturer] [debug] [tid 19180] Camera manager [true] stopped in 0 ms
+[2026-Dec-29 16:23:57.460] [Capturer] [debug] [tid 19180] Controller [false] stopped in 0 ms
+[2026-Dec-29 16:23:57.460] [Capturer] [debug] [tid 19180] Pipelines [false] stopped in 0 ms
+[2026-Dec-29 16:23:57.460] [Capturer] [debug] [tid 19180] Recorder [false] stopped in 0 ms
+[2026-Dec-29 16:23:57.460] [Capturer] [info] [tid 19180] Everything stopped in 0 ms
+[2026-Dec-29 16:23:57.460] [HoloCapturer] [debug] [tid 33520] [EARLY_RETURN] CreateReconstructor returning nullptr due to holo::CapturerError: CameraManager failed to init with any cameras, check logs for more information.
+[2026-Dec-29 16:23:57.460] [HoloCapturer] [debug] [tid 33520] Dropping logger. Bye!
+[2026-Dec-29 16:30:23.472] [HoloCapturer] [info] [tid 47032] Setting Context callback
+[2026-Dec-29 16:30:23.474] [HoloCapturer] [debug] [tid 47032] Testing callback messages. Current level is 200
+[2026-Dec-29 16:30:23.474] [CapturerContext] [debug] [tid 47032] debug: This is a test message: debug, debug
+[2026-Dec-29 16:30:24.475] [CapturerContext] [info] [tid 47032] info: This is a test message: info, info
+[2026-Dec-29 16:30:25.476] [CapturerContext] [warning] [tid 47032] warn: This is a test message: warn, warn
+[2026-Dec-29 16:30:26.477] [CapturerContext] [warning] [tid 47032] WARN_END_OF_RECORDING: This is a test message: warn, WARN_END_OF_RECORDING
+[2026-Dec-29 16:30:27.478] [CapturerContext] [error] [tid 47032] ERROR_CAMERA_LOST: This is a test message: error, ERROR_CAMERA_LOST
+[2026-Dec-29 16:30:28.478] [CapturerContext] [error] [tid 47032] ERROR_CAMERA_TYPE_NOT_SUPORTED: This is a test message: error, ERROR_CAMERA_TYPE_NOT_SUPORTED
+[2026-Dec-29 16:30:29.480] [CapturerContext] [error] [tid 47032] ERROR_NO_CAMERAS_FOUND: This is a test message: error, ERROR_NO_CAMERAS_FOUND
+[2026-Dec-29 16:30:30.480] [CapturerContext] [critical] [tid 47032] critical: This is a test message: critical, critical
+[2026-Dec-29 16:30:31.481] [HoloCapturer] [debug] [tid 47032] New message from outside 300: This is a test message from PipelineTester.cs!!
+[2026-Dec-29 16:30:31.481] [CapturerContext] [warning] [tid 47032] warn: This is a test message from PipelineTester.cs!!
+[2026-Dec-29 16:30:31.481] [HoloCapturer] [info] [tid 47032] Setting Context callback
+[2026-Dec-29 16:30:31.484] [HoloCapturer] [info] [tid 18768] Creating Capturer
+[2026-Dec-29 16:30:31.484] [Config] [info] [tid 18768] Using config file ./cameraconfig.json
+[2026-Dec-29 16:30:31.484] [Config] [info] [tid 18768] JSON read: 
+{
+    "camera_type": "orbbec",
+    "config": {
+        "general": {
+            "camera_config": {
+                "alignment": "depth2color",
+                "color_height": 1080,
+                "depth_height": 576,
+                "fps": 30
+            },
+            "device": {
+                "__Orbbec__": "orbbec",
+                "__Recorder__": "recorder",
+                "_color_brightness": 128,
+                "_color_contrast": 5,
+                "_color_exposure": 500,
+                "_color_gain": 128,
+                "_color_power_line_frquency": 1,
+                "_color_saturation": 0,
+                "_color_sharpness": 2,
+                "_color_white_balance": 4500,
+                "allow_frame_loss": true,
+                "ensure_first": false,
+                "first_frame": 0,
+                "framerate_config": "timestamps",
+                "input_calib": "metadata",
+                "input_config": "cameraconfig",
+                "input_path": "",
+                "last_frame": -1,
+                "loop_frames": true,
+                "num_devices": -1,
+                "primary_serial": ""
+            },
+            "processing": {
+                "bounding_box": {
+                    "xMax": 1.5,
+                    "xMin": -1.5,
+                    "yMax": 2.5,
+                    "yMin": -0.5,
+                    "zMax": 1.5,
+                    "zMin": -1.5
+                },
+                "mask_color": true,
+                "threshold_far": 2.0,
+                "threshold_near": 0.5
+            }
+        }
+    },
+    "general_config": {
+        "log_level": "debug"
+    },
+    "version": 4
+}
+[2026-Dec-29 16:30:31.484] [Config] [info] [tid 18768] Parsing V4 config file.
+[2026-Dec-29 16:30:31.484] [HoloCapturer] [info] [tid 18768] log level config debug
+[2026-Dec-29 16:30:31.484] [HoloCapturer] [info] [tid 18768] CreateReconstructor - GP: true - Normals: false - copyCPU: false - blockProc: true
+[2026-Dec-29 16:30:31.484] [Capturer] [info] [tid 18768] Starting capturer. . .
+[2026-Dec-29 16:30:31.484] [OrbbecCameraManager] [info] [tid 19180] Using OrbbecSDK version: 20706
+[2026-Dec-29 16:30:31.484] [OrbbecCameraManager] [info] [tid 19180] Cameras will use: color_height 1080, depth_height 576, fps: 30
+[2026-Dec-29 16:30:31.484] [OrbbecCameraManager] [debug] [tid 19180] Parsed primary device configuration. Primary found: false
+[2026-Dec-29 16:30:31.484] [OrbbecCameraManager] [info] [tid 19180] OrbbecSDK Extensions next to compiled file C:\Users\Ivalpe2\Documents\GitHub\DnD_MR_XDStudios\Library\PackageCache\com.volum.holomit@4a6faa72c750\Runtime\Holo-Technology\Plugins\Windows\x86_64
+[2026-Dec-29 16:30:31.484] [OrbbecCameraManager] [debug] [tid 19180] Setting Orbbec log level debug
+[2026-Dec-29 16:30:31.485] [OrbbecCameraManager] [debug] [tid 19180] Set callback for camera disconnection with id 2
+[2026-Dec-29 16:30:31.485] [OrbbecCameraManager] [debug] [tid 19180] Looking for -1 devices configured in the camera config
+[2026-Dec-29 16:30:31.485] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:30:32.486] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:30:33.486] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:30:34.487] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:30:35.488] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:30:35.488] [OrbbecCameraManager] [error] [tid 19180] After 5 m_tries, 0 devices were found but -1 were solicited. Check all cameras are connected
+[2026-Dec-29 16:30:35.488] [CapturerContext] [error] [tid 19180] ERROR_NO_CAMERAS_FOUND: Camera manager could not find any cameras, aborting . . .
+[2026-Dec-29 16:30:35.488] [HoloCapturer] [error] [tid 18768] Error creating the capturer: CameraManager failed to init with any cameras, check logs for more information.
+[2026-Dec-29 16:30:35.488] [Capturer] [debug] [tid 18768] destructor called
+[2026-Dec-29 16:30:35.488] [Capturer] [info] [tid 18768] Stopping capturer...
+[2026-Dec-29 16:30:35.488] [Capturer] [info] [tid 18768] Capturer stopped properly
+[2026-Dec-29 16:30:35.488] [Capturer] [debug] [tid 18768] Dropping logger. Bye!
+[2026-Dec-29 16:30:35.488] [Capturer] [info] [tid 19180] Stopping readers
+[2026-Dec-29 16:30:35.488] [Capturer] [debug] [tid 19180] Camera manager [true] stopped in 0 ms
+[2026-Dec-29 16:30:35.488] [Capturer] [debug] [tid 19180] Controller [false] stopped in 0 ms
+[2026-Dec-29 16:30:35.488] [Capturer] [debug] [tid 19180] Pipelines [false] stopped in 0 ms
+[2026-Dec-29 16:30:35.488] [Capturer] [debug] [tid 19180] Recorder [false] stopped in 0 ms
+[2026-Dec-29 16:30:35.488] [Capturer] [info] [tid 19180] Everything stopped in 0 ms
+[2026-Dec-29 16:30:35.488] [HoloCapturer] [debug] [tid 18768] [EARLY_RETURN] CreateReconstructor returning nullptr due to holo::CapturerError: CameraManager failed to init with any cameras, check logs for more information.
+[2026-Dec-29 16:30:35.488] [HoloCapturer] [debug] [tid 18768] Dropping logger. Bye!
+[2026-Dec-29 16:31:24.397] [HoloCapturer] [info] [tid 47032] Setting Context callback
+[2026-Dec-29 16:31:24.398] [HoloCapturer] [debug] [tid 47032] Testing callback messages. Current level is 200
+[2026-Dec-29 16:31:24.398] [CapturerContext] [debug] [tid 47032] debug: This is a test message: debug, debug
+[2026-Dec-29 16:31:25.399] [CapturerContext] [info] [tid 47032] info: This is a test message: info, info
+[2026-Dec-29 16:31:26.399] [CapturerContext] [warning] [tid 47032] warn: This is a test message: warn, warn
+[2026-Dec-29 16:31:27.400] [CapturerContext] [warning] [tid 47032] WARN_END_OF_RECORDING: This is a test message: warn, WARN_END_OF_RECORDING
+[2026-Dec-29 16:31:28.400] [CapturerContext] [error] [tid 47032] ERROR_CAMERA_LOST: This is a test message: error, ERROR_CAMERA_LOST
+[2026-Dec-29 16:31:29.402] [CapturerContext] [error] [tid 47032] ERROR_CAMERA_TYPE_NOT_SUPORTED: This is a test message: error, ERROR_CAMERA_TYPE_NOT_SUPORTED
+[2026-Dec-29 16:31:30.402] [CapturerContext] [error] [tid 47032] ERROR_NO_CAMERAS_FOUND: This is a test message: error, ERROR_NO_CAMERAS_FOUND
+[2026-Dec-29 16:31:31.403] [CapturerContext] [critical] [tid 47032] critical: This is a test message: critical, critical
+[2026-Dec-29 16:31:32.403] [HoloCapturer] [debug] [tid 47032] New message from outside 300: This is a test message from PipelineTester.cs!!
+[2026-Dec-29 16:31:32.403] [CapturerContext] [warning] [tid 47032] warn: This is a test message from PipelineTester.cs!!
+[2026-Dec-29 16:31:32.404] [HoloCapturer] [info] [tid 47032] Setting Context callback
+[2026-Dec-29 16:31:32.406] [HoloCapturer] [info] [tid 4880] Creating Capturer
+[2026-Dec-29 16:31:32.406] [Config] [info] [tid 4880] Using config file ./cameraconfig.json
+[2026-Dec-29 16:31:32.406] [Config] [info] [tid 4880] JSON read: 
+{
+    "camera_type": "orbbec",
+    "config": {
+        "general": {
+            "camera_config": {
+                "alignment": "depth2color",
+                "color_height": 1080,
+                "depth_height": 576,
+                "fps": 30
+            },
+            "device": {
+                "__Orbbec__": "orbbec",
+                "__Recorder__": "recorder",
+                "_color_brightness": 128,
+                "_color_contrast": 5,
+                "_color_exposure": 500,
+                "_color_gain": 128,
+                "_color_power_line_frquency": 1,
+                "_color_saturation": 0,
+                "_color_sharpness": 2,
+                "_color_white_balance": 4500,
+                "allow_frame_loss": true,
+                "ensure_first": false,
+                "first_frame": 0,
+                "framerate_config": "timestamps",
+                "input_calib": "metadata",
+                "input_config": "cameraconfig",
+                "input_path": "",
+                "last_frame": -1,
+                "loop_frames": true,
+                "num_devices": -1,
+                "primary_serial": ""
+            },
+            "processing": {
+                "bounding_box": {
+                    "xMax": 1.5,
+                    "xMin": -1.5,
+                    "yMax": 2.5,
+                    "yMin": -0.5,
+                    "zMax": 1.5,
+                    "zMin": -1.5
+                },
+                "mask_color": true,
+                "threshold_far": 2.0,
+                "threshold_near": 0.5
+            }
+        }
+    },
+    "general_config": {
+        "log_level": "debug"
+    },
+    "version": 4
+}
+[2026-Dec-29 16:31:32.406] [Config] [info] [tid 4880] Parsing V4 config file.
+[2026-Dec-29 16:31:32.406] [HoloCapturer] [info] [tid 4880] log level config debug
+[2026-Dec-29 16:31:32.406] [HoloCapturer] [info] [tid 4880] CreateReconstructor - GP: true - Normals: false - copyCPU: false - blockProc: true
+[2026-Dec-29 16:31:32.406] [Capturer] [info] [tid 4880] Starting capturer. . .
+[2026-Dec-29 16:31:32.406] [OrbbecCameraManager] [info] [tid 19180] Using OrbbecSDK version: 20706
+[2026-Dec-29 16:31:32.406] [OrbbecCameraManager] [info] [tid 19180] Cameras will use: color_height 1080, depth_height 576, fps: 30
+[2026-Dec-29 16:31:32.406] [OrbbecCameraManager] [debug] [tid 19180] Parsed primary device configuration. Primary found: false
+[2026-Dec-29 16:31:32.406] [OrbbecCameraManager] [info] [tid 19180] OrbbecSDK Extensions next to compiled file C:\Users\Ivalpe2\Documents\GitHub\DnD_MR_XDStudios\Library\PackageCache\com.volum.holomit@4a6faa72c750\Runtime\Holo-Technology\Plugins\Windows\x86_64
+[2026-Dec-29 16:31:32.406] [OrbbecCameraManager] [debug] [tid 19180] Setting Orbbec log level debug
+[2026-Dec-29 16:31:32.406] [OrbbecCameraManager] [debug] [tid 19180] Set callback for camera disconnection with id 3
+[2026-Dec-29 16:31:32.406] [OrbbecCameraManager] [debug] [tid 19180] Looking for -1 devices configured in the camera config
+[2026-Dec-29 16:31:32.406] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:31:33.408] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:31:34.409] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:31:35.410] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:31:36.411] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:31:36.411] [OrbbecCameraManager] [error] [tid 19180] After 5 m_tries, 0 devices were found but -1 were solicited. Check all cameras are connected
+[2026-Dec-29 16:31:36.411] [CapturerContext] [error] [tid 19180] ERROR_NO_CAMERAS_FOUND: Camera manager could not find any cameras, aborting . . .
+[2026-Dec-29 16:31:36.411] [HoloCapturer] [error] [tid 4880] Error creating the capturer: CameraManager failed to init with any cameras, check logs for more information.
+[2026-Dec-29 16:31:36.411] [Capturer] [debug] [tid 4880] destructor called
+[2026-Dec-29 16:31:36.411] [Capturer] [info] [tid 4880] Stopping capturer...
+[2026-Dec-29 16:31:36.411] [Capturer] [info] [tid 4880] Capturer stopped properly
+[2026-Dec-29 16:31:36.411] [Capturer] [debug] [tid 4880] Dropping logger. Bye!
+[2026-Dec-29 16:31:36.411] [Capturer] [info] [tid 19180] Stopping readers
+[2026-Dec-29 16:31:36.411] [Capturer] [debug] [tid 19180] Camera manager [true] stopped in 0 ms
+[2026-Dec-29 16:31:36.411] [Capturer] [debug] [tid 19180] Controller [false] stopped in 0 ms
+[2026-Dec-29 16:31:36.411] [Capturer] [debug] [tid 19180] Pipelines [false] stopped in 0 ms
+[2026-Dec-29 16:31:36.411] [Capturer] [debug] [tid 19180] Recorder [false] stopped in 0 ms
+[2026-Dec-29 16:31:36.411] [Capturer] [info] [tid 19180] Everything stopped in 0 ms
+[2026-Dec-29 16:31:36.411] [HoloCapturer] [debug] [tid 4880] [EARLY_RETURN] CreateReconstructor returning nullptr due to holo::CapturerError: CameraManager failed to init with any cameras, check logs for more information.
+[2026-Dec-29 16:31:36.411] [HoloCapturer] [debug] [tid 4880] Dropping logger. Bye!
+[2026-Dec-29 16:36:08.078] [HoloCapturer] [info] [tid 47032] Setting Context callback
+[2026-Dec-29 16:36:08.080] [HoloCapturer] [debug] [tid 47032] Testing callback messages. Current level is 200
+[2026-Dec-29 16:36:08.080] [CapturerContext] [debug] [tid 47032] debug: This is a test message: debug, debug
+[2026-Dec-29 16:36:09.081] [CapturerContext] [info] [tid 47032] info: This is a test message: info, info
+[2026-Dec-29 16:36:10.081] [CapturerContext] [warning] [tid 47032] warn: This is a test message: warn, warn
+[2026-Dec-29 16:36:11.082] [CapturerContext] [warning] [tid 47032] WARN_END_OF_RECORDING: This is a test message: warn, WARN_END_OF_RECORDING
+[2026-Dec-29 16:36:12.082] [CapturerContext] [error] [tid 47032] ERROR_CAMERA_LOST: This is a test message: error, ERROR_CAMERA_LOST
+[2026-Dec-29 16:36:13.083] [CapturerContext] [error] [tid 47032] ERROR_CAMERA_TYPE_NOT_SUPORTED: This is a test message: error, ERROR_CAMERA_TYPE_NOT_SUPORTED
+[2026-Dec-29 16:36:14.084] [CapturerContext] [error] [tid 47032] ERROR_NO_CAMERAS_FOUND: This is a test message: error, ERROR_NO_CAMERAS_FOUND
+[2026-Dec-29 16:36:15.084] [CapturerContext] [critical] [tid 47032] critical: This is a test message: critical, critical
+[2026-Dec-29 16:36:16.085] [HoloCapturer] [debug] [tid 47032] New message from outside 300: This is a test message from PipelineTester.cs!!
+[2026-Dec-29 16:36:16.085] [CapturerContext] [warning] [tid 47032] warn: This is a test message from PipelineTester.cs!!
+[2026-Dec-29 16:36:16.085] [HoloCapturer] [info] [tid 47032] Setting Context callback
+[2026-Dec-29 16:36:16.087] [HoloCapturer] [info] [tid 45248] Creating Capturer
+[2026-Dec-29 16:36:16.087] [Config] [info] [tid 45248] Using config file ./cameraconfig.json
+[2026-Dec-29 16:36:16.087] [Config] [info] [tid 45248] JSON read: 
+{
+    "camera_type": "orbbec",
+    "config": {
+        "general": {
+            "camera_config": {
+                "alignment": "depth2color",
+                "color_height": 1080,
+                "depth_height": 576,
+                "fps": 30
+            },
+            "device": {
+                "__Orbbec__": "orbbec",
+                "__Recorder__": "recorder",
+                "_color_brightness": 128,
+                "_color_contrast": 5,
+                "_color_exposure": 500,
+                "_color_gain": 128,
+                "_color_power_line_frquency": 1,
+                "_color_saturation": 0,
+                "_color_sharpness": 2,
+                "_color_white_balance": 4500,
+                "allow_frame_loss": true,
+                "ensure_first": false,
+                "first_frame": 0,
+                "framerate_config": "timestamps",
+                "input_calib": "metadata",
+                "input_config": "cameraconfig",
+                "input_path": "",
+                "last_frame": -1,
+                "loop_frames": true,
+                "num_devices": -1,
+                "primary_serial": ""
+            },
+            "processing": {
+                "bounding_box": {
+                    "xMax": 1.5,
+                    "xMin": -1.5,
+                    "yMax": 2.5,
+                    "yMin": -0.5,
+                    "zMax": 1.5,
+                    "zMin": -1.5
+                },
+                "mask_color": true,
+                "threshold_far": 2.0,
+                "threshold_near": 0.5
+            }
+        }
+    },
+    "general_config": {
+        "log_level": "debug"
+    },
+    "version": 4
+}
+[2026-Dec-29 16:36:16.087] [Config] [info] [tid 45248] Parsing V4 config file.
+[2026-Dec-29 16:36:16.087] [HoloCapturer] [info] [tid 45248] log level config debug
+[2026-Dec-29 16:36:16.087] [HoloCapturer] [info] [tid 45248] CreateReconstructor - GP: true - Normals: false - copyCPU: false - blockProc: true
+[2026-Dec-29 16:36:16.087] [Capturer] [info] [tid 45248] Starting capturer. . .
+[2026-Dec-29 16:36:16.088] [OrbbecCameraManager] [info] [tid 19180] Using OrbbecSDK version: 20706
+[2026-Dec-29 16:36:16.088] [OrbbecCameraManager] [info] [tid 19180] Cameras will use: color_height 1080, depth_height 576, fps: 30
+[2026-Dec-29 16:36:16.088] [OrbbecCameraManager] [debug] [tid 19180] Parsed primary device configuration. Primary found: false
+[2026-Dec-29 16:36:16.088] [OrbbecCameraManager] [info] [tid 19180] OrbbecSDK Extensions next to compiled file C:\Users\Ivalpe2\Documents\GitHub\DnD_MR_XDStudios\Library\PackageCache\com.volum.holomit@4a6faa72c750\Runtime\Holo-Technology\Plugins\Windows\x86_64
+[2026-Dec-29 16:36:16.088] [OrbbecCameraManager] [debug] [tid 19180] Setting Orbbec log level debug
+[2026-Dec-29 16:36:16.088] [OrbbecCameraManager] [debug] [tid 19180] Set callback for camera disconnection with id 4
+[2026-Dec-29 16:36:16.088] [OrbbecCameraManager] [debug] [tid 19180] Looking for -1 devices configured in the camera config
+[2026-Dec-29 16:36:16.088] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:36:17.088] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:36:18.088] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:36:19.090] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:36:20.091] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:36:20.091] [OrbbecCameraManager] [error] [tid 19180] After 5 m_tries, 0 devices were found but -1 were solicited. Check all cameras are connected
+[2026-Dec-29 16:36:20.091] [CapturerContext] [error] [tid 19180] ERROR_NO_CAMERAS_FOUND: Camera manager could not find any cameras, aborting . . .
+[2026-Dec-29 16:36:20.091] [HoloCapturer] [error] [tid 45248] Error creating the capturer: CameraManager failed to init with any cameras, check logs for more information.
+[2026-Dec-29 16:36:20.092] [Capturer] [debug] [tid 45248] destructor called
+[2026-Dec-29 16:36:20.092] [Capturer] [info] [tid 45248] Stopping capturer...
+[2026-Dec-29 16:36:20.092] [Capturer] [info] [tid 45248] Capturer stopped properly
+[2026-Dec-29 16:36:20.092] [Capturer] [debug] [tid 45248] Dropping logger. Bye!
+[2026-Dec-29 16:36:20.092] [Capturer] [info] [tid 19180] Stopping readers
+[2026-Dec-29 16:36:20.092] [Capturer] [debug] [tid 19180] Camera manager [true] stopped in 0 ms
+[2026-Dec-29 16:36:20.092] [Capturer] [debug] [tid 19180] Controller [false] stopped in 0 ms
+[2026-Dec-29 16:36:20.092] [Capturer] [debug] [tid 19180] Pipelines [false] stopped in 0 ms
+[2026-Dec-29 16:36:20.092] [Capturer] [debug] [tid 19180] Recorder [false] stopped in 0 ms
+[2026-Dec-29 16:36:20.092] [Capturer] [info] [tid 19180] Everything stopped in 0 ms
+[2026-Dec-29 16:36:20.092] [HoloCapturer] [debug] [tid 45248] [EARLY_RETURN] CreateReconstructor returning nullptr due to holo::CapturerError: CameraManager failed to init with any cameras, check logs for more information.
+[2026-Dec-29 16:36:20.092] [HoloCapturer] [debug] [tid 45248] Dropping logger. Bye!
+[2026-Dec-29 16:38:51.738] [HoloCapturer] [info] [tid 47032] Setting Context callback
+[2026-Dec-29 16:38:51.739] [HoloCapturer] [debug] [tid 47032] Testing callback messages. Current level is 200
+[2026-Dec-29 16:38:51.739] [CapturerContext] [debug] [tid 47032] debug: This is a test message: debug, debug
+[2026-Dec-29 16:38:52.740] [CapturerContext] [info] [tid 47032] info: This is a test message: info, info
+[2026-Dec-29 16:38:53.741] [CapturerContext] [warning] [tid 47032] warn: This is a test message: warn, warn
+[2026-Dec-29 16:38:54.742] [CapturerContext] [warning] [tid 47032] WARN_END_OF_RECORDING: This is a test message: warn, WARN_END_OF_RECORDING
+[2026-Dec-29 16:38:55.742] [CapturerContext] [error] [tid 47032] ERROR_CAMERA_LOST: This is a test message: error, ERROR_CAMERA_LOST
+[2026-Dec-29 16:38:56.744] [CapturerContext] [error] [tid 47032] ERROR_CAMERA_TYPE_NOT_SUPORTED: This is a test message: error, ERROR_CAMERA_TYPE_NOT_SUPORTED
+[2026-Dec-29 16:38:57.745] [CapturerContext] [error] [tid 47032] ERROR_NO_CAMERAS_FOUND: This is a test message: error, ERROR_NO_CAMERAS_FOUND
+[2026-Dec-29 16:38:58.745] [CapturerContext] [critical] [tid 47032] critical: This is a test message: critical, critical
+[2026-Dec-29 16:38:59.746] [HoloCapturer] [debug] [tid 47032] New message from outside 300: This is a test message from PipelineTester.cs!!
+[2026-Dec-29 16:38:59.746] [CapturerContext] [warning] [tid 47032] warn: This is a test message from PipelineTester.cs!!
+[2026-Dec-29 16:38:59.747] [HoloCapturer] [info] [tid 47032] Setting Context callback
+[2026-Dec-29 16:38:59.748] [HoloCapturer] [info] [tid 29508] Creating Capturer
+[2026-Dec-29 16:38:59.749] [Config] [info] [tid 29508] Using config file ./cameraconfig.json
+[2026-Dec-29 16:38:59.749] [Config] [info] [tid 29508] JSON read: 
+{
+    "camera_type": "orbbec",
+    "config": {
+        "general": {
+            "camera_config": {
+                "alignment": "depth2color",
+                "color_height": 1080,
+                "depth_height": 576,
+                "fps": 30
+            },
+            "device": {
+                "__Orbbec__": "orbbec",
+                "__Recorder__": "recorder",
+                "_color_brightness": 128,
+                "_color_contrast": 5,
+                "_color_exposure": 500,
+                "_color_gain": 128,
+                "_color_power_line_frquency": 1,
+                "_color_saturation": 0,
+                "_color_sharpness": 2,
+                "_color_white_balance": 4500,
+                "allow_frame_loss": true,
+                "ensure_first": false,
+                "first_frame": 0,
+                "framerate_config": "timestamps",
+                "input_calib": "metadata",
+                "input_config": "cameraconfig",
+                "input_path": "",
+                "last_frame": -1,
+                "loop_frames": true,
+                "num_devices": -1,
+                "primary_serial": ""
+            },
+            "processing": {
+                "bounding_box": {
+                    "xMax": 1.5,
+                    "xMin": -1.5,
+                    "yMax": 2.5,
+                    "yMin": -0.5,
+                    "zMax": 1.5,
+                    "zMin": -1.5
+                },
+                "mask_color": true,
+                "threshold_far": 2.0,
+                "threshold_near": 0.5
+            }
+        }
+    },
+    "general_config": {
+        "log_level": "debug"
+    },
+    "version": 4
+}
+[2026-Dec-29 16:38:59.749] [Config] [info] [tid 29508] Parsing V4 config file.
+[2026-Dec-29 16:38:59.749] [HoloCapturer] [info] [tid 29508] log level config debug
+[2026-Dec-29 16:38:59.749] [HoloCapturer] [info] [tid 29508] CreateReconstructor - GP: true - Normals: false - copyCPU: false - blockProc: true
+[2026-Dec-29 16:38:59.749] [Capturer] [info] [tid 29508] Starting capturer. . .
+[2026-Dec-29 16:38:59.749] [OrbbecCameraManager] [info] [tid 19180] Using OrbbecSDK version: 20706
+[2026-Dec-29 16:38:59.749] [OrbbecCameraManager] [info] [tid 19180] Cameras will use: color_height 1080, depth_height 576, fps: 30
+[2026-Dec-29 16:38:59.749] [OrbbecCameraManager] [debug] [tid 19180] Parsed primary device configuration. Primary found: false
+[2026-Dec-29 16:38:59.749] [OrbbecCameraManager] [info] [tid 19180] OrbbecSDK Extensions next to compiled file C:\Users\Ivalpe2\Documents\GitHub\DnD_MR_XDStudios\Library\PackageCache\com.volum.holomit@4a6faa72c750\Runtime\Holo-Technology\Plugins\Windows\x86_64
+[2026-Dec-29 16:38:59.749] [OrbbecCameraManager] [debug] [tid 19180] Setting Orbbec log level debug
+[2026-Dec-29 16:38:59.749] [OrbbecCameraManager] [debug] [tid 19180] Set callback for camera disconnection with id 5
+[2026-Dec-29 16:38:59.749] [OrbbecCameraManager] [debug] [tid 19180] Looking for -1 devices configured in the camera config
+[2026-Dec-29 16:38:59.749] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:39:00.751] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:39:01.751] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:39:02.752] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:39:03.752] [OrbbecCameraManager] [warning] [tid 19180] Found 0 out of -1 Orbbec cameras connected. Retrying...
+[2026-Dec-29 16:39:03.752] [OrbbecCameraManager] [error] [tid 19180] After 5 m_tries, 0 devices were found but -1 were solicited. Check all cameras are connected
+[2026-Dec-29 16:39:03.752] [CapturerContext] [error] [tid 19180] ERROR_NO_CAMERAS_FOUND: Camera manager could not find any cameras, aborting . . .
+[2026-Dec-29 16:39:03.753] [HoloCapturer] [error] [tid 29508] Error creating the capturer: CameraManager failed to init with any cameras, check logs for more information.
+[2026-Dec-29 16:39:03.753] [Capturer] [debug] [tid 29508] destructor called
+[2026-Dec-29 16:39:03.753] [Capturer] [info] [tid 29508] Stopping capturer...
+[2026-Dec-29 16:39:03.753] [Capturer] [info] [tid 29508] Capturer stopped properly
+[2026-Dec-29 16:39:03.753] [Capturer] [debug] [tid 29508] Dropping logger. Bye!
+[2026-Dec-29 16:39:03.753] [Capturer] [info] [tid 19180] Stopping readers
+[2026-Dec-29 16:39:03.753] [Capturer] [debug] [tid 19180] Camera manager [true] stopped in 0 ms
+[2026-Dec-29 16:39:03.753] [Capturer] [debug] [tid 19180] Controller [false] stopped in 0 ms
+[2026-Dec-29 16:39:03.753] [Capturer] [debug] [tid 19180] Pipelines [false] stopped in 0 ms
+[2026-Dec-29 16:39:03.753] [Capturer] [debug] [tid 19180] Recorder [false] stopped in 0 ms
+[2026-Dec-29 16:39:03.753] [Capturer] [info] [tid 19180] Everything stopped in 0 ms
+[2026-Dec-29 16:39:03.753] [HoloCapturer] [debug] [tid 29508] [EARLY_RETURN] CreateReconstructor returning nullptr due to holo::CapturerError: CameraManager failed to init with any cameras, check logs for more information.
+[2026-Dec-29 16:39:03.753] [HoloCapturer] [debug] [tid 29508] Dropping logger. Bye!

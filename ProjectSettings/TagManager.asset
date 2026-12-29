@@ -42,6 +42,11 @@ TagManager:
   - PlayerFigurine
   - Anchor
   - Target
+  - PlayerLocation
+  - Battery
+  - Spectator
+  - Plants
+  - Teleportable
   layers:
   - Default
   - TransparentFX
@@ -49,16 +54,16 @@ TagManager:
   - Overlay UI
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Enviroment
+  - Fader
+  - Spectator
+  - Dynamic Objects
+  - Header
+  - PlayerLocation
+  - TouchableObject
+  - GrabbableObject
+  - TouchCollider
+  - GrabCollider
   - 
   - 
   - 

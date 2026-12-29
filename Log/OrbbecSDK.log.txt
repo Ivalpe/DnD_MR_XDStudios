@@ -1,0 +1,201 @@
+[12/29 16:23:51.403625][warning][19180][DynamicLibraryManager.cpp:104] Execute failure! A std::exception has occurred!
+ - where: DynamicLibraryManager.cpp(104):libobsensor::DynamicLibraryManager::setExtensionDeviceInfo
+ - msg: Could not get symbol "ob_set_device_info_data"
+The specified procedure could not be found.
+
+ - type: class dylib::symbol_error
+[12/29 16:23:51.404369][debug][19180][DeviceManager.cpp:52] DeviceManager init ...
+[12/29 16:23:51.405134][debug][19180][DeviceManager.cpp:58] Enable USB Device Enumerator ...
+[12/29 16:23:51.420841][debug][19180][UsbEnumeratorLibusb.cpp:447] queryUsbInterfaces done!
+[12/29 16:23:51.421519][debug][19180][WinUsbPal.cpp:196] Create WinUsbDeviceWatcher!
+[12/29 16:23:51.421914][debug][19180][UsbDeviceEnumerator.cpp:55] No matched usb device found!
+[12/29 16:23:51.421944][info][19180][DeviceManager.cpp:25] Current found device(s): (0)
+[12/29 16:23:51.421950][debug][19180][DeviceManager.cpp:78] DeviceManager construct done!
+[12/29 16:23:51.421962][info][19180][DeviceManager.cpp:339] Enable net device enumeration: true
+[12/29 16:23:51.425446][debug][19180][GVCPClient.cpp:421] bind 100.96.4.187:0
+[12/29 16:23:51.425904][debug][19180][GVCPClient.cpp:248] local mac address: 00:00:00:00:00:00,local ip address:100.96.4.187
+[12/29 16:23:51.427026][debug][19180][GVCPClient.cpp:248] local mac address: 7a:79:19:22:91:79,local ip address:25.34.145.121
+[12/29 16:23:51.427343][debug][19180][GVCPClient.cpp:248] local mac address: 58:11:22:b4:fd:11,local ip address:192.168.1.20
+[12/29 16:23:51.427397][debug][19180][GVCPClient.cpp:248] local mac address: e8:48:b8:c8:40:00,local ip address:169.254.218.202
+[12/29 16:23:51.433362][debug][26436][GVCPClient.cpp:568] sendto failed with error:10038
+[12/29 16:23:52.753367][debug][19180][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0
+[12/29 16:23:53.455265][debug][19180][NetDeviceEnumerator.cpp:52] No net source port found!
+[12/29 16:23:53.455331][debug][19180][NetDeviceEnumerator.cpp:37] No net device found!
+[12/29 16:23:53.456240][info][19180][DeviceManager.cpp:25] Current device(s) list: (0)
+[12/29 16:23:53.456274][debug][19180][DeviceManager.cpp:248] Add device changed callback, callback id = 1
+[12/29 16:24:51.426845][debug][30956][GVCPClient.cpp:421] bind 25.34.145.121:0 [**33 logs in 60001ms, last: 16:24:49.622966**]
+[12/29 16:24:51.629622][debug][26084][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60196ms**]
+[12/29 16:24:52.758752][debug][36132][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**74 logs in 60005ms, last: 16:24:50.770553**]
+[12/29 16:25:51.627623][debug][35720][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60200ms, last: 16:25:49.819957**]
+[12/29 16:25:51.829820][debug][10632][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60200ms**]
+[12/29 16:25:52.783641][debug][17300][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**84 logs in 60024ms, last: 16:25:50.808155**]
+[12/29 16:26:51.827925][debug][46096][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60200ms, last: 16:26:50.206430**]
+[12/29 16:26:52.215325][debug][8432][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60385ms**]
+[12/29 16:26:52.823630][debug][20000][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**90 logs in 60040ms, last: 16:26:50.989273**]
+[12/29 16:27:52.213688][debug][45380][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60385ms, last: 16:27:50.758446**]
+[12/29 16:27:52.782244][debug][44104][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60566ms**]
+[12/29 16:27:53.011123][debug][46768][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**84 logs in 60187ms, last: 16:27:51.809830**]
+[12/29 16:28:52.792142][debug][33888][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60578ms, last: 16:28:51.472441**]
+[12/29 16:28:53.051136][debug][43176][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**79 logs in 60040ms**]
+[12/29 16:28:53.502068][debug][5060][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60719ms**]
+[12/29 16:29:53.065562][debug][39568][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**74 logs in 60014ms, last: 16:29:49.931277**]
+[12/29 16:29:53.503200][debug][15212][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60711ms, last: 16:29:52.120275**]
+[12/29 16:29:54.127385][debug][46648][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60625ms**]
+[12/29 16:30:31.485097][debug][19180][DeviceManager.cpp:248] Add device changed callback, callback id = 2
+[12/29 16:30:53.617231][debug][45420][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**90 logs in 60551ms, last: 16:30:52.982258**]
+[12/29 16:30:54.126295][debug][46248][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60623ms, last: 16:30:52.319106**]
+[12/29 16:30:54.327163][debug][37492][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60199ms**]
+[12/29 16:31:32.406934][debug][19180][DeviceManager.cpp:248] Add device changed callback, callback id = 3
+[12/29 16:31:54.107954][debug][4860][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**87 logs in 60490ms, last: 16:31:53.156455**]
+[12/29 16:31:54.326702][debug][30068][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60200ms, last: 16:31:52.500399**]
+[12/29 16:31:54.507989][debug][37892][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60180ms**]
+[12/29 16:32:54.507327][debug][12008][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60180ms, last: 16:32:52.678355**]
+[12/29 16:32:54.688650][debug][5352][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60180ms**]
+[12/29 16:32:57.033824][debug][32404][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**75 logs in 62925ms, last: 16:32:51.182490**]
+[12/29 16:33:54.687110][debug][22116][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60179ms, last: 16:33:53.164046**]
+[12/29 16:33:55.192889][debug][44692][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60504ms**]
+[12/29 16:33:57.257002][debug][37520][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**72 logs in 60223ms, last: 16:33:51.999282**]
+[12/29 16:34:55.198614][debug][5832][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60511ms, last: 16:34:53.789281**]
+[12/29 16:34:55.796362][debug][46508][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60603ms**]
+[12/29 16:34:58.074578][debug][12948][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**87 logs in 60817ms, last: 16:34:57.128288**]
+[12/29 16:35:55.795343][debug][23136][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60596ms, last: 16:35:54.398476**]
+[12/29 16:35:56.415218][debug][24260][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60618ms**]
+[12/29 16:36:01.241187][debug][37648][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**85 logs in 63166ms, last: 16:35:57.736232**]
+[12/29 16:36:16.088410][debug][19180][DeviceManager.cpp:248] Add device changed callback, callback id = 4
+[12/29 16:36:56.414057][debug][10260][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60618ms, last: 16:36:54.604513**]
+[12/29 16:36:56.615299][debug][37488][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60200ms**]
+[12/29 16:37:02.273787][debug][30216][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**84 logs in 61032ms, last: 16:36:58.174807**]
+[12/29 16:37:56.612224][debug][43760][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60198ms, last: 16:37:54.792214**]
+[12/29 16:37:56.798311][debug][12484][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60183ms**]
+[12/29 16:38:02.295885][debug][41912][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**78 logs in 60022ms, last: 16:38:01.331099**]
+[12/29 16:38:56.797872][debug][43416][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60185ms, last: 16:38:55.050252**]
+[12/29 16:38:57.057214][debug][34320][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60258ms**]
+[12/29 16:38:59.749841][debug][19180][DeviceManager.cpp:248] Add device changed callback, callback id = 5
+[12/29 16:39:04.672704][debug][42424][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**72 logs in 62376ms, last: 16:39:01.359306**]
+[12/29 16:39:57.055220][debug][9664][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60257ms, last: 16:39:55.227377**]
+[12/29 16:39:57.236804][debug][1992][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60179ms**]
+[12/29 16:40:05.201671][debug][37264][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**81 logs in 60528ms, last: 16:40:04.418060**]
+[12/29 16:40:57.235859][debug][38596][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60180ms, last: 16:40:55.482890**]
+[12/29 16:40:57.511735][debug][36744][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60274ms**]
+[12/29 16:41:05.290380][debug][43176][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**85 logs in 60088ms**]
+[12/29 16:41:57.515098][debug][45372][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60279ms, last: 16:41:56.146483**]
+[12/29 16:41:58.175143][debug][37644][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60663ms**]
+[12/29 16:42:05.296477][debug][9332][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**83 logs in 60006ms, last: 16:42:03.183321**]
+[12/29 16:42:58.182871][debug][39600][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60667ms, last: 16:42:56.841745**]
+[12/29 16:42:58.850492][debug][38260][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60675ms**]
+[12/29 16:43:05.330652][debug][41896][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**78 logs in 60034ms, last: 16:43:04.503048**]
+[12/29 16:43:58.849000][debug][15280][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60666ms, last: 16:43:57.107125**]
+[12/29 16:43:59.115749][debug][36696][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60265ms**]
+[12/29 16:44:05.385191][debug][43176][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**76 logs in 60054ms**]
+[12/29 16:44:59.114451][debug][40364][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60265ms, last: 16:44:57.594455**]
+[12/29 16:44:59.602568][debug][38320][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60486ms**]
+[12/29 16:45:05.390837][debug][38732][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**83 logs in 60005ms, last: 16:45:05.368291**]
+[12/29 16:45:59.600886][debug][46924][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60486ms, last: 16:45:58.128386**]
+[12/29 16:46:00.138177][debug][23132][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60535ms**]
+[12/29 16:46:05.415567][debug][13848][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**81 logs in 60024ms, last: 16:46:04.609758**]
+[12/29 16:47:00.146438][debug][39292][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60545ms, last: 16:46:58.498559**]
+[12/29 16:47:00.527631][debug][14668][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60389ms**]
+[12/29 16:47:05.476353][debug][43176][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**82 logs in 60060ms**]
+[12/29 16:48:00.532729][debug][37192][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60386ms, last: 16:47:58.936108**]
+[12/29 16:48:00.943421][debug][42100][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60415ms**]
+[12/29 16:48:05.493287][debug][42356][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**65 logs in 60016ms, last: 16:48:01.646507**]
+[12/29 16:49:00.942193][debug][44116][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60409ms, last: 16:48:59.108187**]
+[12/29 16:49:01.114431][debug][31388][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60171ms**]
+[12/29 16:49:05.653838][debug][6256][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**85 logs in 60160ms, last: 16:49:04.697882**]
+[12/29 16:50:01.112909][debug][46224][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60170ms, last: 16:49:59.280034**]
+[12/29 16:50:01.287039][debug][46316][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60172ms**]
+[12/29 16:50:06.161412][debug][42696][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**87 logs in 60507ms, last: 16:50:05.574025**]
+[12/29 16:51:01.285638][debug][40732][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60172ms, last: 16:50:59.831521**]
+[12/29 16:51:01.838328][debug][33592][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60551ms**]
+[12/29 16:51:06.625754][debug][36748][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**84 logs in 60464ms, last: 16:51:05.604983**]
+[12/29 16:53:43.221981][warning][31240][DynamicLibraryManager.cpp:104] Execute failure! A std::exception has occurred!
+ - where: DynamicLibraryManager.cpp(104):libobsensor::DynamicLibraryManager::setExtensionDeviceInfo
+ - msg: Could not get symbol "ob_set_device_info_data"
+The specified procedure could not be found.
+
+ - type: class dylib::symbol_error
+[12/29 16:53:43.222539][debug][31240][DeviceManager.cpp:52] DeviceManager init ...
+[12/29 16:53:43.222996][debug][31240][DeviceManager.cpp:58] Enable USB Device Enumerator ...
+[12/29 16:53:43.239414][debug][31240][UsbEnumeratorLibusb.cpp:447] queryUsbInterfaces done!
+[12/29 16:53:43.239826][debug][31240][WinUsbPal.cpp:196] Create WinUsbDeviceWatcher!
+[12/29 16:53:43.240117][debug][31240][UsbDeviceEnumerator.cpp:55] No matched usb device found!
+[12/29 16:53:43.240162][info][31240][DeviceManager.cpp:25] Current found device(s): (0)
+[12/29 16:53:43.240169][debug][31240][DeviceManager.cpp:78] DeviceManager construct done!
+[12/29 16:53:43.240179][info][31240][DeviceManager.cpp:339] Enable net device enumeration: true
+[12/29 16:53:43.243216][debug][31240][GVCPClient.cpp:421] bind 100.96.4.187:0
+[12/29 16:53:43.243564][debug][31240][GVCPClient.cpp:248] local mac address: 00:00:00:00:00:00,local ip address:100.96.4.187
+[12/29 16:53:43.244298][debug][31240][GVCPClient.cpp:248] local mac address: 7a:79:19:22:91:79,local ip address:25.34.145.121
+[12/29 16:53:43.244512][debug][31240][GVCPClient.cpp:248] local mac address: 58:11:22:b4:fd:11,local ip address:192.168.1.20
+[12/29 16:53:43.244546][debug][31240][GVCPClient.cpp:248] local mac address: e8:48:b8:c8:40:00,local ip address:169.254.218.202
+[12/29 16:53:43.248969][debug][41128][GVCPClient.cpp:568] sendto failed with error:10038
+[12/29 16:53:45.274936][debug][31240][NetDeviceEnumerator.cpp:52] No net source port found!
+[12/29 16:53:45.274966][debug][31240][NetDeviceEnumerator.cpp:37] No net device found!
+[12/29 16:53:45.275595][info][31240][DeviceManager.cpp:25] Current device(s) list: (0)
+[12/29 16:53:45.275614][debug][31240][DeviceManager.cpp:248] Add device changed callback, callback id = 1
+[12/29 16:53:47.278910][debug][43524][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0
+[12/29 16:54:43.243526][debug][5492][GVCPClient.cpp:421] bind 25.34.145.121:0 [**33 logs in 60000ms, last: 16:54:41.436950**]
+[12/29 16:54:43.443430][debug][42580][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60194ms**]
+[12/29 16:54:47.279393][debug][23980][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**71 logs in 60000ms, last: 16:54:43.684977**]
+[12/29 16:55:43.442617][debug][43436][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60199ms, last: 16:55:41.610303**]
+[12/29 16:55:43.617255][debug][39548][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60173ms**]
+[12/29 16:55:47.721931][debug][41484][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**81 logs in 60442ms, last: 16:55:46.884369**]
+[12/29 16:56:43.616043][debug][45944][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60173ms, last: 16:56:41.797481**]
+[12/29 16:56:43.807012][debug][5544][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60189ms**]
+[12/29 16:56:48.292729][debug][2160][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**84 logs in 60570ms, last: 16:56:46.910754**]
+[12/29 16:57:43.806060][debug][38700][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60190ms, last: 16:57:41.994415**]
+[12/29 16:57:44.001793][debug][39732][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60194ms**]
+[12/29 16:57:48.728816][debug][46292][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**84 logs in 60436ms, last: 16:57:47.942662**]
+[12/29 16:58:44.000372][debug][45924][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60194ms, last: 16:58:42.236637**]
+[12/29 16:58:44.242843][debug][41148][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60241ms**]
+[12/29 16:58:49.946227][debug][45224][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**84 logs in 61217ms, last: 16:58:47.971082**]
+[12/29 16:59:44.241843][debug][38948][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60241ms, last: 16:59:42.475451**]
+[12/29 16:59:44.483292][debug][11712][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60240ms**]
+[12/29 16:59:49.972839][debug][2832][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**75 logs in 60026ms, last: 16:59:46.996355**]
+[12/29 17:00:44.481641][debug][4348][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60239ms, last: 17:00:42.832227**]
+[12/29 17:00:44.853390][debug][42760][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60370ms**]
+[12/29 17:00:50.378027][debug][46924][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**72 logs in 60405ms, last: 17:00:48.043670**]
+[12/29 17:01:44.856666][debug][30256][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60375ms, last: 17:01:43.145380**]
+[12/29 17:01:45.153042][debug][19680][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60299ms**]
+[12/29 17:01:51.067202][debug][45288][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**87 logs in 60689ms, last: 17:01:50.083674**]
+[12/29 17:02:45.151302][debug][17796][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60294ms, last: 17:02:43.320745**]
+[12/29 17:02:45.328227][debug][38396][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60175ms**]
+[12/29 17:02:51.670707][debug][46604][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**90 logs in 60603ms, last: 17:02:50.975202**]
+[12/29 17:03:45.326692][debug][42272][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60175ms, last: 17:03:43.514540**]
+[12/29 17:03:45.522624][debug][46084][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60194ms**]
+[12/29 17:03:52.205847][debug][33940][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**84 logs in 60535ms, last: 17:03:51.008280**]
+[12/29 17:04:45.521220][debug][38360][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60194ms, last: 17:04:43.689127**]
+[12/29 17:04:45.696903][debug][38484][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60174ms**]
+[12/29 17:04:52.724254][debug][30800][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**84 logs in 60518ms, last: 17:04:52.053845**]
+[12/29 17:05:45.696468][debug][25700][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60175ms, last: 17:05:43.866912**]
+[12/29 17:05:45.875007][debug][43476][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60178ms**]
+[12/29 17:05:54.070377][debug][42448][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**72 logs in 61346ms, last: 17:05:52.075030**]
+[12/29 17:06:45.874461][debug][23584][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60177ms, last: 17:06:44.053252**]
+[12/29 17:06:46.060900][debug][772][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60185ms**]
+[12/29 17:06:54.093548][debug][36456][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**74 logs in 60023ms, last: 17:06:51.101547**]
+[12/29 17:07:46.060609][debug][42704][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60186ms, last: 17:07:44.235465**]
+[12/29 17:07:46.245819][debug][45288][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60184ms**]
+[12/29 17:07:54.301597][debug][38988][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**84 logs in 60208ms, last: 17:07:51.139700**]
+[12/29 17:08:46.244771][debug][27948][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60184ms, last: 17:08:44.440336**]
+[12/29 17:08:46.448291][debug][20300][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60202ms**]
+[12/29 17:08:54.778443][debug][45168][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**90 logs in 60476ms, last: 17:08:54.203762**]
+[12/29 17:09:46.446057][debug][46348][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60201ms, last: 17:09:44.619608**]
+[12/29 17:09:46.628113][debug][42516][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60179ms**]
+[12/29 17:09:55.307442][debug][20200][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**87 logs in 60529ms, last: 17:09:54.340255**]
+[12/29 17:10:46.627947][debug][40204][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60181ms, last: 17:10:44.803658**]
+[12/29 17:10:46.815406][debug][28640][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60187ms**]
+[12/29 17:10:58.217761][debug][39108][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**81 logs in 62910ms, last: 17:10:54.390202**]
+[12/29 17:11:46.812918][debug][31924][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60184ms, last: 17:11:45.002021**]
+[12/29 17:11:47.009563][debug][9516][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60194ms**]
+[12/29 17:11:58.336202][debug][35148][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**72 logs in 60118ms, last: 17:11:52.808711**]
+[12/29 17:12:47.007978][debug][16584][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60195ms, last: 17:12:45.201718**]
+[12/29 17:12:47.208904][debug][18744][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60199ms**]
+[12/29 17:12:58.339849][debug][43524][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**77 logs in 60003ms**]
+[12/29 17:13:47.208287][debug][34712][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60200ms, last: 17:13:45.416549**]
+[12/29 17:13:47.428490][debug][38452][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60219ms**]
+[12/29 17:13:58.342201][debug][28048][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**82 logs in 60002ms, last: 17:13:54.475167**]
+[12/29 17:14:47.426444][debug][33848][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60218ms, last: 17:14:45.708114**]
+[12/29 17:14:47.717347][debug][40216][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60288ms**]
+[12/29 17:14:58.355190][debug][33964][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**84 logs in 60013ms, last: 17:14:54.529308**]
+[12/29 17:15:47.716471][debug][30788][GVCPClient.cpp:421] bind 169.254.218.202:0 [**30 logs in 60290ms, last: 17:15:45.901397**]
+[12/29 17:15:47.908618][debug][44900][GVCPClient.cpp:568] sendto failed with error:10038 [**30 logs in 60191ms**]
+[12/29 17:15:58.471190][debug][3196][MDNSDiscovery.cpp:317] Invalid device, srv name: , ip: , port: 0 [**84 logs in 60115ms, last: 17:15:54.991594**]

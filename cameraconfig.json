@@ -1,6 +1,6 @@
 {
     "version": 4,
-    "camera_type": "orbbec",
+    "camera_type": "kinect",
     "general_config": {
         "log_level": "debug"
     },
@@ -48,7 +48,7 @@
 
                 "__Orbbec__": "orbbec",
                 "num_devices": -1,
-                "primary_serial": ""
+                "primary_serial": "000634104512"
             }
         }
     }
