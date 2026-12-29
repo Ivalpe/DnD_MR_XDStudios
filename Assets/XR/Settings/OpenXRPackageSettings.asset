@@ -1405,7 +1405,7 @@ MonoBehaviour:
         description: API layer that providing agentic interface for OpenXR
       m_JsonFileName: XrApiLayer_METAX_operator.json
       m_LibraryArchitecture: 1
-      m_IsEnabled: 0
+      m_IsEnabled: 1
 --- !u!114 &4661148617458138505
 MonoBehaviour:
   m_ObjectHideFlags: 0

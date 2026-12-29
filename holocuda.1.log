@@ -1,0 +1,711 @@
+[2026-12-29 17:41:37.757] [RGBPMPreProcessing-0] [info] Initializing RGBPMPreProcessing with input shape 1920x1080
+[2026-12-29 17:41:37.757] [RGBPMPreProcessing-0] [info] Computing Depth XY table for camera parameters
+[2026-12-29 17:41:38.154] [RGBPMPreProcessing-0] [info] Allocating Depth XY table on device: 16588800 bytes
+[2026-12-29 17:41:38.224] [RGBPMPreProcessing-0] [info] Depth XY table computed and copied to device successfully
+[2026-12-29 17:41:38.224] [RGBPMPreProcessing-0] [info] Computing Depth XY table for camera parameters
+[2026-12-29 17:41:38.633] [RGBPMPreProcessing-0] [info] Allocating Color XY table on device: 16588800 bytes
+[2026-12-29 17:41:38.637] [RGBPMPreProcessing-0] [info] Color XY table computed and copied to device successfully
+[2026-12-29 17:41:38.642] [RGBPMPreProcessing-0] [debug] RGBPMPreProcessing initialization completed successfully
+[2026-12-29 17:41:38.642] [Encoder-0] [info] Creating Encoder with input shape 1920x1080
+[2026-12-29 17:41:38.642] [Encoder-0] [debug] Loading encoding table...
+[2026-12-29 17:41:38.642] [Encoder-0] [debug] Loading encoding table with 1531 entries
+[2026-12-29 17:41:38.642] [Encoder-0] [debug] Allocating encoding table on device: 4593 bytes
+[2026-12-29 17:41:38.643] [Encoder-0] [info] Encoding table loaded successfully
+[2026-12-29 17:41:38.643] [Encoder-0] [debug] Computing XY table for depth/PM encoding...
+[2026-12-29 17:41:38.643] [Encoder-0] [debug] Computing XY table from camera parameters
+[2026-12-29 17:41:39.030] [Encoder-0] [debug] Allocating computed XY table on device: 16588800 bytes
+[2026-12-29 17:41:39.034] [Encoder-0] [info] XY table computed and copied to device successfully
+[2026-12-29 17:41:39.057] [Encoder-0] [debug] Allocating temporary normals buffer: 6220800 bytes
+[2026-12-29 17:41:39.057] [Encoder-0] [info] Encoder initialization completed successfully
+[2026-12-29 17:41:39.167] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:39.170] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:39.244] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:39.248] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:39.295] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:39.298] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:39.366] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:39.369] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:39.437] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:39.441] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:39.498] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:39.501] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:39.560] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:39.563] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:39.827] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:39.829] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:39.970] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:39.973] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:40.031] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:40.034] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:40.101] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:40.105] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:40.165] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:40.167] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:40.234] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:40.238] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:40.562] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:40.564] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:40.769] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:40.771] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:40.836] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:40.837] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:40.901] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:40.903] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:41.032] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:41.035] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:41.233] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:41.235] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:41.370] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:41.373] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:41.431] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:41.434] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:41.503] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:41.506] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:41.570] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:41.573] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:41.641] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:41.648] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:41.909] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:41.915] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:42.037] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:42.038] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:42.310] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:42.314] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:42.377] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:42.380] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:42.504] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:42.507] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:42.577] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:42.579] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:42.637] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:42.640] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:42.772] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:42.773] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:44.116] [RGBPMPreProcessing-0] [debug] Destroying RGBPMPreProcessing instance
+[2026-12-29 17:41:44.116] [RGBPMPreProcessing-0] [debug] Dropping logger. Bye!
+[2026-12-29 17:41:44.116] [Encoder-0] [debug] Destroying Encoder instance
+[2026-12-29 17:41:44.116] [Encoder-0] [debug] Dropping logger. Bye!
+[2026-12-29 17:41:46.765] [RGBPMPreProcessing-0] [info] Initializing RGBPMPreProcessing with input shape 1920x1080
+[2026-12-29 17:41:46.765] [RGBPMPreProcessing-0] [info] Computing Depth XY table for camera parameters
+[2026-12-29 17:41:47.153] [RGBPMPreProcessing-0] [info] Allocating Depth XY table on device: 16588800 bytes
+[2026-12-29 17:41:47.159] [RGBPMPreProcessing-0] [info] Depth XY table computed and copied to device successfully
+[2026-12-29 17:41:47.159] [RGBPMPreProcessing-0] [info] Computing Depth XY table for camera parameters
+[2026-12-29 17:41:47.564] [RGBPMPreProcessing-0] [info] Allocating Color XY table on device: 16588800 bytes
+[2026-12-29 17:41:47.568] [RGBPMPreProcessing-0] [info] Color XY table computed and copied to device successfully
+[2026-12-29 17:41:47.568] [RGBPMPreProcessing-0] [debug] RGBPMPreProcessing initialization completed successfully
+[2026-12-29 17:41:47.568] [Encoder-0] [info] Creating Encoder with input shape 1920x1080
+[2026-12-29 17:41:47.568] [Encoder-0] [debug] Loading encoding table...
+[2026-12-29 17:41:47.568] [Encoder-0] [debug] Loading encoding table with 1531 entries
+[2026-12-29 17:41:47.568] [Encoder-0] [debug] Allocating encoding table on device: 4593 bytes
+[2026-12-29 17:41:47.568] [Encoder-0] [info] Encoding table loaded successfully
+[2026-12-29 17:41:47.568] [Encoder-0] [debug] Computing XY table for depth/PM encoding...
+[2026-12-29 17:41:47.568] [Encoder-0] [debug] Computing XY table from camera parameters
+[2026-12-29 17:41:47.961] [Encoder-0] [debug] Allocating computed XY table on device: 16588800 bytes
+[2026-12-29 17:41:47.965] [Encoder-0] [info] XY table computed and copied to device successfully
+[2026-12-29 17:41:47.992] [Encoder-0] [debug] Allocating temporary normals buffer: 6220800 bytes
+[2026-12-29 17:41:47.992] [Encoder-0] [info] Encoder initialization completed successfully
+[2026-12-29 17:41:48.099] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:48.104] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:48.159] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:48.164] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:48.365] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:48.369] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:48.834] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:48.838] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:48.896] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:48.899] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:48.958] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:48.961] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:49.027] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:49.032] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:49.099] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:49.104] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:49.160] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:49.165] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:49.426] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:49.430] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:49.497] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:49.502] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:49.559] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:49.562] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:49.630] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:49.634] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:49.691] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:49.694] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:49.824] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:49.827] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:49.895] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:49.899] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:49.956] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:49.960] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:50.361] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:50.364] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:50.431] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:50.436] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:50.493] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:50.496] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:50.559] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:50.562] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:50.630] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:50.634] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:50.825] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:50.827] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:51.222] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:51.225] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:51.497] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:51.502] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:51.559] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:51.562] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:51.626] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:51.628] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:51.692] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:51.695] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:52.028] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:52.032] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:52.292] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:52.293] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:52.426] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:52.431] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:52.489] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:52.491] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:52.554] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:52.558] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:52.619] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:52.624] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:52.692] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:52.695] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:52.758] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:52.759] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:52.817] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:52.820] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:52.887] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:52.891] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:52.962] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:52.964] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:53.419] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:53.422] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:53.496] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:53.500] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:53.552] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:53.554] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:53.624] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:53.627] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:53.684] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:53.687] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:53.827] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:53.831] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:53.889] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:53.891] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:53.949] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:53.952] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:54.021] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:54.024] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:54.152] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:54.158] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:54.226] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:54.229] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:54.291] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:54.295] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:54.352] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:54.356] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:54.549] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:54.554] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:54.683] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:54.689] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:54.890] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:54.891] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:54.947] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:54.952] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.020] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.024] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.080] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.085] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.153] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.157] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.218] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.223] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.284] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.290] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.345] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.349] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.417] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.422] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.477] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.482] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.549] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.554] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.611] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.615] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.688] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.694] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.743] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.747] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.815] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.819] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.875] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.880] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.948] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:55.954] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:56.022] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:56.026] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:56.081] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:56.086] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:56.147] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:56.152] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:56.207] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:56.212] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:56.280] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:56.284] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:56.412] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:56.417] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:56.478] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:56.483] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:56.551] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:56.555] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:56.611] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:56.616] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:56.673] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:56.676] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:57.412] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:57.417] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:58.220] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:58.226] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:58.270] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:58.273] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:58.348] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:58.352] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:58.403] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:58.408] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:58.471] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:58.474] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:58.541] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:58.546] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:59.608] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:59.612] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:59.668] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:59.672] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:59.873] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:41:59.877] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:00.669] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:00.673] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:00.807] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:00.811] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:01.005] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:01.010] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:01.061] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:01.064] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:01.132] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:01.136] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:01.265] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:01.269] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:01.397] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:01.401] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:01.476] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:01.480] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:01.529] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:01.534] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:01.601] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:01.606] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:01.956] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:01.960] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:02.018] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:02.020] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:02.087] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:02.094] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:02.148] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:02.152] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:02.418] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:02.423] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:02.480] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:02.483] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:02.551] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:02.556] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:02.618] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:02.623] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:02.678] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:02.683] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:02.817] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:02.821] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:02.878] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:02.881] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:02.950] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:02.954] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:03.012] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:03.015] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:03.082] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:03.087] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:03.144] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:03.147] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:03.209] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:03.214] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:03.286] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:03.292] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:03.348] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:03.351] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:03.481] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:03.485] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:04.416] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:04.421] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:04.548] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:04.553] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:04.615] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:04.620] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:04.748] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:04.752] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:04.809] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:04.812] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:04.880] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:04.884] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:04.946] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:04.951] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:05.213] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:05.216] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:05.742] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:05.746] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:05.875] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:05.878] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:06.014] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:06.017] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:06.079] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:06.083] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:06.140] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:06.143] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:06.211] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:06.216] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:06.284] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:06.288] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:06.344] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:06.348] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:06.476] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:06.481] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:06.544] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:06.547] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:06.615] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:06.619] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:06.675] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:06.679] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:07.012] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:07.017] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:07.072] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:07.077] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:07.145] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:07.150] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:07.278] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:07.282] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:07.338] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:07.342] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:07.416] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:07.420] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:07.470] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:07.475] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:07.733] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:07.735] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:07.808] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:07.813] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:07.941] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:07.945] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.005] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.006] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.073] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.078] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.134] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.138] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.201] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.205] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.264] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.266] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.334] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.337] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.407] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.410] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.468] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.469] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.538] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.542] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.600] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.602] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.665] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.669] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.733] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:08.737] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:09.869] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:09.871] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:09.938] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:09.942] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:10.000] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:10.002] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:10.068] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:10.069] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:10.134] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:10.136] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:10.203] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:10.207] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:10.264] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:10.267] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 17:42:15.050] [RGBPMPreProcessing-0] [debug] Destroying RGBPMPreProcessing instance
+[2026-12-29 17:42:15.050] [RGBPMPreProcessing-0] [debug] Dropping logger. Bye!
+[2026-12-29 17:42:15.050] [Encoder-0] [debug] Destroying Encoder instance
+[2026-12-29 17:42:15.050] [Encoder-0] [debug] Dropping logger. Bye!
+[2026-12-29 18:14:15.054] [RGBPMPreProcessing-0] [info] Initializing RGBPMPreProcessing with input shape 1920x1080
+[2026-12-29 18:14:15.055] [RGBPMPreProcessing-0] [info] Computing Depth XY table for camera parameters
+[2026-12-29 18:14:15.464] [RGBPMPreProcessing-0] [info] Allocating Depth XY table on device: 16588800 bytes
+[2026-12-29 18:14:15.468] [RGBPMPreProcessing-0] [info] Depth XY table computed and copied to device successfully
+[2026-12-29 18:14:15.468] [RGBPMPreProcessing-0] [info] Computing Depth XY table for camera parameters
+[2026-12-29 18:14:15.884] [RGBPMPreProcessing-0] [info] Allocating Color XY table on device: 16588800 bytes
+[2026-12-29 18:14:15.888] [RGBPMPreProcessing-0] [info] Color XY table computed and copied to device successfully
+[2026-12-29 18:14:15.888] [RGBPMPreProcessing-0] [debug] RGBPMPreProcessing initialization completed successfully
+[2026-12-29 18:14:15.888] [Encoder-0] [info] Creating Encoder with input shape 1920x1080
+[2026-12-29 18:14:15.888] [Encoder-0] [debug] Loading encoding table...
+[2026-12-29 18:14:15.888] [Encoder-0] [debug] Loading encoding table with 1531 entries
+[2026-12-29 18:14:15.888] [Encoder-0] [debug] Allocating encoding table on device: 4593 bytes
+[2026-12-29 18:14:15.888] [Encoder-0] [info] Encoding table loaded successfully
+[2026-12-29 18:14:15.888] [Encoder-0] [debug] Computing XY table for depth/PM encoding...
+[2026-12-29 18:14:15.888] [Encoder-0] [debug] Computing XY table from camera parameters
+[2026-12-29 18:14:16.288] [Encoder-0] [debug] Allocating computed XY table on device: 16588800 bytes
+[2026-12-29 18:14:16.293] [Encoder-0] [info] XY table computed and copied to device successfully
+[2026-12-29 18:14:16.329] [Encoder-0] [debug] Allocating temporary normals buffer: 6220800 bytes
+[2026-12-29 18:14:16.329] [Encoder-0] [info] Encoder initialization completed successfully
+[2026-12-29 18:14:16.514] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:16.516] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:17.605] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:17.610] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:17.672] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:17.677] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:17.737] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:17.740] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:17.803] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:17.805] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:19.684] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:19.688] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:19.745] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:19.749] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:19.808] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:19.810] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:19.879] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:19.883] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:20.077] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:20.079] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:20.409] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:20.413] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:20.482] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:20.484] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.017] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.021] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.090] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.094] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.152] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.154] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.225] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.228] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.283] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.285] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.343] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.348] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.420] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.424] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.480] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.485] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.553] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.557] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.614] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.617] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.682] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.683] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.951] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:21.954] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:22.019] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:22.021] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:22.084] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:22.088] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:22.147] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:22.149] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:22.216] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:22.220] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:22.288] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:22.292] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:22.349] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:22.353] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:22.422] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:22.425] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:22.482] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:22.485] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:22.686] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:22.690] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:22.747] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:22.751] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:22.948] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:22.949] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:25.542] [RGBPMPreProcessing-0] [debug] Destroying RGBPMPreProcessing instance
+[2026-12-29 18:14:25.542] [RGBPMPreProcessing-0] [debug] Dropping logger. Bye!
+[2026-12-29 18:14:25.543] [Encoder-0] [debug] Destroying Encoder instance
+[2026-12-29 18:14:25.543] [Encoder-0] [debug] Dropping logger. Bye!
+[2026-12-29 18:14:28.296] [RGBPMPreProcessing-0] [info] Initializing RGBPMPreProcessing with input shape 1920x1080
+[2026-12-29 18:14:28.296] [RGBPMPreProcessing-0] [info] Computing Depth XY table for camera parameters
+[2026-12-29 18:14:28.695] [RGBPMPreProcessing-0] [info] Allocating Depth XY table on device: 16588800 bytes
+[2026-12-29 18:14:28.699] [RGBPMPreProcessing-0] [info] Depth XY table computed and copied to device successfully
+[2026-12-29 18:14:28.699] [RGBPMPreProcessing-0] [info] Computing Depth XY table for camera parameters
+[2026-12-29 18:14:29.108] [RGBPMPreProcessing-0] [info] Allocating Color XY table on device: 16588800 bytes
+[2026-12-29 18:14:29.113] [RGBPMPreProcessing-0] [info] Color XY table computed and copied to device successfully
+[2026-12-29 18:14:29.113] [RGBPMPreProcessing-0] [debug] RGBPMPreProcessing initialization completed successfully
+[2026-12-29 18:14:29.113] [Encoder-0] [info] Creating Encoder with input shape 1920x1080
+[2026-12-29 18:14:29.113] [Encoder-0] [debug] Loading encoding table...
+[2026-12-29 18:14:29.113] [Encoder-0] [debug] Loading encoding table with 1531 entries
+[2026-12-29 18:14:29.113] [Encoder-0] [debug] Allocating encoding table on device: 4593 bytes
+[2026-12-29 18:14:29.113] [Encoder-0] [info] Encoding table loaded successfully
+[2026-12-29 18:14:29.113] [Encoder-0] [debug] Computing XY table for depth/PM encoding...
+[2026-12-29 18:14:29.113] [Encoder-0] [debug] Computing XY table from camera parameters
+[2026-12-29 18:14:29.509] [Encoder-0] [debug] Allocating computed XY table on device: 16588800 bytes
+[2026-12-29 18:14:29.514] [Encoder-0] [info] XY table computed and copied to device successfully
+[2026-12-29 18:14:29.546] [Encoder-0] [debug] Allocating temporary normals buffer: 6220800 bytes
+[2026-12-29 18:14:29.546] [Encoder-0] [info] Encoder initialization completed successfully
+[2026-12-29 18:14:29.648] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:29.650] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:31.124] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:31.128] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:31.184] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:31.189] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:31.256] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:31.261] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:14:40.685] [RGBPMPreProcessing-0] [debug] Destroying RGBPMPreProcessing instance
+[2026-12-29 18:14:40.685] [RGBPMPreProcessing-0] [debug] Dropping logger. Bye!
+[2026-12-29 18:14:40.685] [Encoder-0] [debug] Destroying Encoder instance
+[2026-12-29 18:14:40.685] [Encoder-0] [debug] Dropping logger. Bye!
+[2026-12-29 18:19:57.015] [RGBPMPreProcessing-0] [info] Initializing RGBPMPreProcessing with input shape 1920x1080
+[2026-12-29 18:19:57.015] [RGBPMPreProcessing-0] [info] Computing Depth XY table for camera parameters
+[2026-12-29 18:19:57.445] [RGBPMPreProcessing-0] [info] Allocating Depth XY table on device: 16588800 bytes
+[2026-12-29 18:19:57.449] [RGBPMPreProcessing-0] [info] Depth XY table computed and copied to device successfully
+[2026-12-29 18:19:57.449] [RGBPMPreProcessing-0] [info] Computing Depth XY table for camera parameters
+[2026-12-29 18:19:57.881] [RGBPMPreProcessing-0] [info] Allocating Color XY table on device: 16588800 bytes
+[2026-12-29 18:19:57.885] [RGBPMPreProcessing-0] [info] Color XY table computed and copied to device successfully
+[2026-12-29 18:19:57.885] [RGBPMPreProcessing-0] [debug] RGBPMPreProcessing initialization completed successfully
+[2026-12-29 18:19:57.885] [Encoder-0] [info] Creating Encoder with input shape 1920x1080
+[2026-12-29 18:19:57.885] [Encoder-0] [debug] Loading encoding table...
+[2026-12-29 18:19:57.885] [Encoder-0] [debug] Loading encoding table with 1531 entries
+[2026-12-29 18:19:57.885] [Encoder-0] [debug] Allocating encoding table on device: 4593 bytes
+[2026-12-29 18:19:57.885] [Encoder-0] [info] Encoding table loaded successfully
+[2026-12-29 18:19:57.885] [Encoder-0] [debug] Computing XY table for depth/PM encoding...
+[2026-12-29 18:19:57.885] [Encoder-0] [debug] Computing XY table from camera parameters
+[2026-12-29 18:19:58.289] [Encoder-0] [debug] Allocating computed XY table on device: 16588800 bytes
+[2026-12-29 18:19:58.294] [Encoder-0] [info] XY table computed and copied to device successfully
+[2026-12-29 18:19:58.334] [Encoder-0] [debug] Allocating temporary normals buffer: 6220800 bytes
+[2026-12-29 18:19:58.334] [Encoder-0] [info] Encoder initialization completed successfully
+[2026-12-29 18:19:58.483] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:58.484] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:58.546] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:58.548] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:58.616] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:58.620] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:58.668] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:58.671] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:58.744] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:58.747] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:58.870] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:58.873] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:58.942] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:58.946] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:59.005] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:59.008] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:59.075] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:59.079] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:59.148] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:59.151] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:59.219] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:59.223] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:59.292] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:59.294] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:59.342] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:59.344] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:59.410] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:19:59.412] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:00.946] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:00.948] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:01.086] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:01.089] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:01.282] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:01.284] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:01.486] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:01.489] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:01.829] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:01.831] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:01.952] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:01.953] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.027] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.030] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.083] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.084] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.155] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.158] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.217] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.218] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.287] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.291] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.350] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.351] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.425] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.430] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.491] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.497] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.553] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.556] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.625] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.629] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.685] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.689] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.764] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.768] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.829] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.830] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.888] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:02.891] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:03.095] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:03.096] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:03.157] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:03.158] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:03.219] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:03.222] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:03.301] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:03.305] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:03.353] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:03.355] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:03.424] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:03.427] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:03.629] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:03.632] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:03.692] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:03.694] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:03.757] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:03.760] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:05.692] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:05.695] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:05.766] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:05.769] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:05.824] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:05.828] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:05.891] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:05.892] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:05.966] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:05.968] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:06.028] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:06.029] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:06.092] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:06.095] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:06.160] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:06.162] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:06.231] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:06.237] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:06.295] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:06.299] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:06.361] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:06.364] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:06.433] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:06.437] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:06.494] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:06.498] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:06.765] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:06.769] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:06.827] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:06.830] [HoloCuda] [warning] holo::cuda::Splitter* is not valid in function synchronize()!
+[2026-12-29 18:20:09.006] [RGBPMPreProcessing-0] [debug] Destroying RGBPMPreProcessing instance
+[2026-12-29 18:20:09.006] [RGBPMPreProcessing-0] [debug] Dropping logger. Bye!
+[2026-12-29 18:20:09.007] [Encoder-0] [debug] Destroying Encoder instance
+[2026-12-29 18:20:09.007] [Encoder-0] [debug] Dropping logger. Bye!
