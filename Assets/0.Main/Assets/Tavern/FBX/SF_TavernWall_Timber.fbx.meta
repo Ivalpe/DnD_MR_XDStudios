@@ -3,7 +3,17 @@ guid: 175da53764713734481721143eb377a0
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: SF_TavernWall_Timber_BaseColor
+    second: {fileID: 2800000, guid: 639e6f8515588e84c85f5c5a386cc552, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: SF_TavernWall_Timber_Normal
+    second: {fileID: 2800000, guid: 24c472dbfe75ea34dad94e019a964f5e, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -3,7 +3,17 @@ guid: f8f3026a848bb744db19691d2b65f80a
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: SF_TavernFloor_Worn_BaseColor
+    second: {fileID: 2800000, guid: 0f320a94554134349850e6172399de8a, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: SF_TavernFloor_Worn_Normal
+    second: {fileID: 2800000, guid: 1d2dc444f489d704f8716675f2993a10, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

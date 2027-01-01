@@ -3,7 +3,22 @@ guid: a09ffd310f0a0d946828bb63a7d368c5
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: SF_TavernWall_Window_BaseColor
+    second: {fileID: 2800000, guid: f44ed00ee5b44bd4f93fc3ea351ba817, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: SF_TavernWall_Window_Emissive
+    second: {fileID: 2800000, guid: a878d289ef12cf449b57c04b5b4e368e, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: SF_TavernWall_Window_Normal
+    second: {fileID: 2800000, guid: e424eaaf110b4b748bae6853b290b093, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

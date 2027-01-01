@@ -3,7 +3,17 @@ guid: 861f0484629f70643a00c39698441e9f
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: SF_TavernFloor_Terracotta_BaseColor
+    second: {fileID: 2800000, guid: 50cfee24c1583104f9a82761c2c54bfe, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: SF_TavernFloor_Terracotta_Normal
+    second: {fileID: 2800000, guid: ab283f86a4597b54e9c7ffe265dcf6b6, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

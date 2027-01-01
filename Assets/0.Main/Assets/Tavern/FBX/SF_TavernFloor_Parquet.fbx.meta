@@ -3,7 +3,17 @@ guid: 35c9ba0cf97229c47aa2915298273769
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: SF_TavernFloor_Parquet_BaseColor
+    second: {fileID: 2800000, guid: 0170ccdb20ec7b2488bfd8a49cc41604, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: SF_TavernFloor_Parquet_Normal
+    second: {fileID: 2800000, guid: 17b00a2d14667744393ca5b0aa9c7c4a, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

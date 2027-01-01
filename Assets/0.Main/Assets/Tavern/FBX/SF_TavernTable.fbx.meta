@@ -3,7 +3,17 @@ guid: 0d639c86bc36cff45b639a416ce039a1
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: SF_TavernTable_BaseColor
+    second: {fileID: 2800000, guid: ea30a50f1b4a4294c931a69b3f59623a, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: SF_TavernTable_Normal
+    second: {fileID: 2800000, guid: b190ae3ffc5ba144c97b3b5ec9064882, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

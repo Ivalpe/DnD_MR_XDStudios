@@ -3,7 +3,17 @@ guid: fce8added2925eb4897a7b7d258ef392
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: SF_TavernWall_Half_BaseColor
+    second: {fileID: 2800000, guid: 30487f3a9a3b6e346b6024d38872cff1, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: SF_TavernWall_Half_Normal
+    second: {fileID: 2800000, guid: 3f7ea3e1dcd18ed4ca0c2033a4a58876, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

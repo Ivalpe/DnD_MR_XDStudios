@@ -3,7 +3,17 @@ guid: e240632e40c9bfb4b8e7af76839c6e35
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: SF_TavernWall_Planks_BaseColor
+    second: {fileID: 2800000, guid: 9f33f6e91624c9b4791f5a719053f4b6, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: SF_TavernWall_Planks_Normal
+    second: {fileID: 2800000, guid: a66f1a5fd1fb3464780734209ce9ad22, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
